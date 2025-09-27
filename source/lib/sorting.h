@@ -98,21 +98,58 @@ void radix(DataType *first, DataType *last, Comparator /*unused*/) {
 /// Implementation of the Insertion Sort algorithm.
 template <typename DataType, typename Compare>
 void insertion(DataType *first, DataType *last, Compare cmp) {
-  // TODO
+  auto* fast{first};
+  while(fast != last){
+   auto* runner = const_cast<int*>(fast);
+
+    while(runner > first && cmp(*runner, *std::prev(runner))){
+  
+      std::iter_swap(runner, std::prev(runner));
+
+      --runner;
+    }
+    
+    ++fast;
+  }
 }
 //}}} INSERTION SORT
 
 //{{{ SELECTION SORT
 template <typename DataType, typename Compare>
 void selection(DataType *first, DataType *last, Compare cmp) {
-  // TODO
+    while(first != last){
+    auto smallest{first};
+    auto it = first;
+    while(it != last){
+        if(cmp(*it,*smallest)){
+            smallest = it;
+        }
+        ++it;
+    }
+    auto small = first_smallest(first,last,cmp);
+    std::iter_swap(small,first);
+    ++first;
+  }
 }
 //}}} SELECTION SORT
 
 //{{{ BUBBLE SORT
 template <typename DataType, typename Compare>
 void bubble(DataType *first, DataType *last, Compare cmp) {
-  // TODO
+   if(first == last){
+        return;
+    }
+    while(first != last){
+        auto runner{first};
+        while(runner != std::prev(last)){
+            if(!cmp(*runner, *std::next(runner))){
+                std::iter_swap(runner,std::next(runner));
+            }
+            
+            ++runner;
+        }
+        --last;
+    }
 }
 //}}} BUBBLE SORT
 
@@ -134,7 +171,29 @@ void merge(DataType *first, DataType *last, Compare cmp) {
 /// Quick sort implementation.
 template <typename DataType, typename Compare>
 void quick(DataType *first, DataType *last, Compare comp) {
-  // TODO
+  if(std::distance(first,last) < 2){
+        return;
+    }
+    std::cout << "\n\n";
+    //print(first, last);
+    pointer pivot = std::prev(last); 
+    
+    auto i = std::prev(first);
+    auto j = first;
+    while(j != last){
+        if(comp(*j, *pivot)){
+            ++i;
+            std::iter_swap(i,j);
+            //print(first,last);
+        }
+        ++j;
+    }
+    std::iter_swap(std::next(i),pivot);
+
+    pointer posicao_pivot = pivot;
+    quicksort(first,posicao_pivot,cmp);
+    quicksort(posicao_pivot, last, cmp);
+
 }
 //}}} QUICK SORT
 }; // namespace sa
