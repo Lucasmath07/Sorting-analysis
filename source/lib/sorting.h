@@ -118,16 +118,15 @@ void insertion(DataType *first, DataType *last, Compare cmp) {
 template <typename DataType, typename Compare>
 void selection(DataType *first, DataType *last, Compare cmp) {
     while(first != last){
-    auto smallest{first};
-    auto it = first;
-    while(it != last){
-        if(cmp(*it,*smallest)){
-            smallest = it;
-        }
-        ++it;
+      auto smallest{first};
+      auto it = first;
+      while(it != last){
+          if(cmp(*it,*smallest)){
+              smallest = it;
+          }
+          ++it;
     }
-    auto small = first_smallest(first,last,cmp);
-    std::iter_swap(small,first);
+    std::iter_swap(first,smallest);
     ++first;
   }
 }
@@ -162,9 +161,57 @@ void shell(DataType *first, DataType *last, Compare cmp) {
 
 //{{{ MERGE SORT
 template <typename DataType, typename Compare>
-void merge(DataType *first, DataType *last, Compare cmp) {
-  // TODO
+void merge_helper(DataType* first, DataType* middle, DataType* last, Compare cmp){
+  
+  long n_left = middle - first;
+  long n_right = last - middle;
+  
+  std::vector<value_type> vec_l(first, middle);
+  std::vector<value_type> vec_r(middle, last);
+  
+  //copia a primeira metade para left e a segunda metade para right
+ 
+
+  
+  long left_index = 0;  
+  long right_index = 0;
+
+  while(left_index < n_left && right_index < n_right){
+    if(comp(vec_l[left_index], vec_r[right_index])){
+      *first = vec_l[left_index];
+      left_index++;
+    }
+    else{
+      *first = vec_r[right_index];
+      right_index++;
+    }
+    first++;
+  }
+  //para completar com os que sobraram (se sobraram)
+  while(left_index < n_left){
+    *first = vec_l[left_index];
+    left_index++;
+    first++;
+  }
+  while(right_index < n_right){
+    *first = vec_r[right_index];
+    right_index++;
+    first++;
+  }
+  
 }
+template <typename DataType, typename Compare>
+void merge(DataType *first, DataType *last, Compare cmp) {
+  if (std::distance(first, last) < 2) { //se tem menos de 2 já está ordenado
+        return;
+    }
+    auto middle = first + (last - first) / 2;
+    //divide em dois
+    merge(first,middle,comp);
+    merge (middle,last,comp);
+    merge_helper(first, middle, last, comp);
+}
+
 //}}} MERGE SORT
 
 //{{{ QUICK SORT
