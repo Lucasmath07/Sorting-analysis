@@ -57,39 +57,35 @@ template <typename FwrdIt> std::string to_string(FwrdIt first, FwrdIt last) {
  * argument is less than the second argument.
  */
 template <typename DataType, typename Comparator>
-void radix(DataType *first, DataType *last, Comparator /*unused*/) {
-  // [1] Determine how many digits the largest integer in the incoming range
-  // has.
-  size_t n_digits{0};
-  // [2] Traverse the entire range 'n_digits' times, from the less significant
-  // to the most significant (i.e. from left to right).
-  for (size_t i{0}; i < n_digits; ++i) {
-    // [a]=== Buckets creation.
-    // We create the 10 buckets each iteration so that they start empty every
-    // time through.
+void radix(DataType *first, DataType *last, Comparator /*unused*/){
 
-    // [b]=== Range traversal and values distriburion into buckets.
-    // For each value of the range we need to examine i-th less significant
-    // digit so that we can assign the value to the corresponding bucket.
+    auto n = std::distance(first, last);
+    if(n<2){
+        return;
+    }
 
-    // ==============================================================
-    // What the for_each above does is:
-    // --------------------------------------------------------------
-    // Assuming value=123 and that the largest number in the collection has 4
-    // digits. 1st pass: 123/1 = 123; 123 % 10 = 3. buckets[3].push_back(123).
-    // 2nd pass: 123/10 = 12; 12 % 10 = 2.  buckets[2].push_back(123).
-    // 3rd pass: 123/100 = 1; 1 % 10 = 1.   buckets[1].push_back(123).
-    // 4th pass: 123/1000 = 0; 0 % 10 = 0.  buckets[0].push_back(123).
+    auto biggest = *std::max_element(first, last);
 
-    // [c]=== Reverse movement from buckets back into range.
-    // At the end of the traversal, we copy all values from the buckets
-    // back to the original range. They naturally come in ascending order
-    // considering the current i-th digit.
-    // Points to the location in memory where the values should be copied to.
-    // For each bucket...
-    // ... copy the bucket's stored values back into the range, and
-    // ...at the same time, update the destination pointer for the next
-    // iteration.
+    //std::vector<int> guarda[10]{};
+
+    for(int divisor = 1; biggest / divisor > 0; divisor *= 10){ //vai multiplicando por 10 o divisor até chegar no digito mais significativo do mai numero
+        std::vector<DataType> guarda[10]{};       //cria um vetor de vetores com 10 vetores em cada indice
+        for(int i = 0; i < n; ++i){
+            auto valor_atual = *(first+i);
+            auto digito = (valor_atual / divisor) % 10; //calculo para ir percorrendo cada digito do nmero
+            guarda[digito].push_back(valor_atual); //adiciona o numero a um vetor com idice = ao valor do digito
+        }
+        auto indice = 0;
+        for(int i =0; i< 10; ++i){ //devolve ao vetor original
+            for(DataType number : guarda[i]){
+                *(first + indice) = number;
+                ++indice;
+            } 
+        }
+       
+    }
+    
+
   } // for to traverse the digits.
 }
 //}}} RADIX SORT
