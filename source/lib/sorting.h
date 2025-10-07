@@ -96,9 +96,9 @@ template <typename DataType, typename Compare>
 void insertion(DataType *first, DataType *last, Compare cmp) {
   auto* fast{first};
   while(fast != last){
-   auto* runner = const_cast<int*>(fast);
+   auto* runner =(fast);
 
-    while(runner > first && cmp(*runner, *std::prev(runner))){
+    while(cmp(first, runner) && cmp(*runner, *std::prev(runner))){
   
       std::iter_swap(runner, std::prev(runner));
 
@@ -151,7 +151,27 @@ void bubble(DataType *first, DataType *last, Compare cmp) {
 //{{{ SHELL SORT
 template <typename DataType, typename Compare>
 void shell(DataType *first, DataType *last, Compare cmp) {
-  // TODO
+    
+    auto gap = std::distance(first,last)/2;
+
+    while(gap > 0){
+
+        auto new_first{first+gap};
+
+        while(new_first != last){
+
+            auto runner = new_first;
+
+            while(runner >= (first + gap) && cmp(*runner, *(runner-gap))){
+
+                std::iter_swap(runner, runner - gap);
+
+                runner -= gap;
+            }
+            ++new_first;
+        }
+        gap = gap/2;
+    }
 }
 //}}} SHELL SORT
 
