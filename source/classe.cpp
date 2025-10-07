@@ -8,6 +8,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <random>
 using std::function;
 
 //#include "lib/sorting.h"
@@ -45,6 +46,14 @@ std::string Scenario_to_string(Scenario s){
     }
 
 }
+
+unsigned long random_generation( unsigned long current_size){
+    static std::random_device rd;  
+    static std::mt19937 gen(rd()); 
+    std::uniform_int_distribution<> distrib(0, current_size);
+    return distrib(gen);
+    
+}
 template <typename Data>
 class DataSet{
   public:
@@ -76,26 +85,65 @@ class DataSet{
         Scenario current_scenario = scenarios_to_test[current_scenario_idc];
         if(current_scenario == no_desc){
             for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = i;
+                backup_data[i] = random_generation(current_size);
             }
+            std::sort(backup_data.data(),backup_data.data()+current_size);
 
         }
         else if(current_scenario == no_asc){
             for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = current_size - i;
+                backup_data[i] = random_generation(current_size);
             }
+            std::sort(backup_data.data(), backup_data.data()+current_size, std::greater<unsigned long>()); //ordena na ordem decrescente
 
         }
         else if(current_scenario == all_random){
-
+            for(size_t i = 0; i < current_size; ++i){
+                backup_data[i] = random_generation(current_size);
+            }
         }
         else if(current_scenario == sorted_25){
-      
+            
+            for(size_t i = 0; i < current_size; ++i){
+                backup_data[i] = random_generation(current_size);
+            }
+            unsigned long quarter = backup_data.size()/4;
+            unsigned long indice = random_generation(backup_data.size());
+            if(indice + quarter > backup_data.size()){
+                indice = indice - quarter; //ao inves de ordenar para frente ele vai voltar (indice) e ordenar a partir de lá
+            }
+            std::sort(backup_data.begin() + indice, backup_data.begin() + indice + (backup_data.size()/4));
         }
         else if(current_scenario == sorted_50){
-
+             for(size_t i = 0; i < current_size; ++i){
+                backup_data[i] = random_generation(current_size);
+            }
+            unsigned long one_half = backup_data.size()/2;
+            unsigned long indice = random_generation(backup_data.size());
+            if(indice + one_half > backup_data.size()){
+                indice = indice - one_half; //ao inves de ordenar para frente ele vai voltar (indice) e ordenar a partir de lá
+            }
+            std::sort(backup_data.begin() + indice, backup_data.begin() + indice + (backup_data.size()/2));
+        
         }
         else if(current_scenario == sorted_75){
+            for(size_t i = 0; i < current_size; ++i){
+                backup_data[i] = random_generation(current_size);
+            }
+            unsigned long sorted_part = backup_data.size()*(4.0/3.0);
+            unsigned long indice = random_generation(backup_data.size());
+            if(indice + sorted_part > backup_data.size()){
+                if (sorted_part > backup_data.size()){
+                    sorted_part = backup_data.size(); // segurança total
+                }
+                if (indice < sorted_part) {
+                    indice = 0; // evita underflow
+                } else {
+                    indice = indice - sorted_part;
+                }
+                indice = indice - sorted_part; //ao inves de ordenar para frente ele vai voltar (indice) e ordenar a partir de lá
+            }
+            std::sort(backup_data.begin() + indice, backup_data.begin() + indice + sorted_part);
 
         }
 
@@ -123,8 +171,8 @@ class DataSet{
 };
 
 int main(){
-    std::vector<Scenario> cenarios_de_teste{no_asc, no_desc};
-    unsigned long max_size = 14;
+    std::vector<Scenario> cenarios_de_teste{no_asc, no_desc, sorted_25, sorted_50, sorted_75};
+    unsigned long max_size = 20;
     DataSet<unsigned long> teste(cenarios_de_teste, max_size); 
     teste.generate_data(max_size);
     teste.restore_data(max_size);
