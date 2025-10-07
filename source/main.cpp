@@ -69,8 +69,157 @@ struct FormattingOptions {
 /// Comparison function for the test experiment.
 constexpr bool compare(const int &a, const int &b) { return (a < b); }
 
+
+
+
+
+enum Scenario{
+no_desc, //não decrescente
+no_asc, //não crescente
+random,
+sorted_25,
+sorted_50,
+sorted_75
+};
+
+std::string Scenario_to_string(Scenario s){
+    if(s == no_desc){
+      return "no descending";
+    }
+    else if(s == no_asc){
+      return "no ascending";
+    }
+    else if(s == random){
+      return "all random";
+    }
+    else if(s == sorted_25){
+      return "sorted 25%";
+    }
+    else if(s == sorted_50){
+      return "sorted 50%";
+    }
+    else if(s == sorted_75){
+      return "sorted 75%";
+    }
+    else{
+      return "nothing";
+    }
+
+}
+template <typename Data>
+class DataSet{
+  public:
+    //construtor que recebe o tamanho maximo para os vetores e o vetor de cenarios
+    DataSet(const std::vector<Scenario>& scenarios,size_t max_size) : scenarios_to_test(scenarios), current_scenario_idc(0)
+    {
+      test_data.resize(max_size);
+      backup_data.resize(max_size);
+    }
+    
+    bool has_ended(){ //metodo para saber os cenarios acabaram
+      ruturn current_scenario_idc >= scenarios_to_test.size(); //se não há mais cenarios para testar
+    }
+
+    void next(){ //metodo para avançar para o próximo cenario
+      if(!has_ended()){
+        current_scenario_idc++;
+      }
+    }
+
+    std::string get_current_scenario_idc(){ //metodo para printar o cenario atual
+      if(has_ended()){
+        return "finished";
+      }
+      return Scenario_to_string(current_scenario_idc);
+    }
+
+    void generate_data(size_t current_size){ //metodo para gerar o cenario para o tamanho atual
+        Scenario current_scenario = scenarios_to_test[current_scenario_idc];
+        if(current_scenario == no_desc){
+          
+
+        }
+        else if(current_scenario == no_asc){
+
+        }
+        else if(current_scenario == random){
+
+        }
+        else if(current_scenario == sorted_25){
+      
+        }
+        else if(current_scenario == sorted_50){
+
+        }
+        else if(current_scenario == sorted_75){
+
+        }
+
+    }
+
+    void restore_data(size_t current_size){//metodo para restarurar o vetor a forma original
+      std::copy(backup_data.begin(),backup_data.begin() + current_size, test_data.begin()); //copia os dados originais somente até onde foi modifcado para o vetor test_data
+    }
+
+    Data get_data_begin(){
+      return test_data.begin(); 
+    }
+    Data get_data_end(size_t current_size){
+      return test_data.begin() + current_size;
+    }
+
+
+  private:
+    std::vector<Data> test_data;
+    std::vector<Data> backup_data;
+
+    std::vector<Scenario> scenarios_to_test;
+    size_t current_scenario_idc; //indice do scenario que está sendo testado
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 //== The main function, entry point.
 int main(int argc, char *argv[]) {
+    unsigned long max_size = 10000;
+    std::vector<Scenario> testes{no_asc,no_desc,sorted_25};
+    DataSet<unsigned long> teste(testes, max_size);
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   std::ostringstream data_line;
   // TODO: Create DataSets here.
   DataSet<value_type> dataset{ALL_RANDOM, SORTED_25};
@@ -110,8 +259,7 @@ int main(int argc, char *argv[]) {
               (diff - elapsed_time_mean) / static_cast<double>(ct_run + 1);
         }
         // TODO: Store the formatted elapsed time in the data line information.
-        data_line << std::chrono::duration<double, std::milli>(
-            elapsed_time_mean.count());
+        data_line << std::chrono::duration<double, std::milli>(elapsed_time_mean.count());
       }
       // DATA COLLECTION FOR THIS SAMPLE SIZE (ROW) ENDS HERE.
       // Send out data line to the output file.
