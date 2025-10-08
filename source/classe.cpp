@@ -128,35 +128,12 @@ class DataSet{
         }
         else if(current_scenario == sorted_25){
             generate_sorted_data(current_size, 0.75);
-            /*for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = random_generation(current_size);
-            }
-            unsigned long quarter = backup_data.size()/4;
-            unsigned long indice = random_generation(backup_data.size());
-            if(indice + quarter > backup_data.size()){
-                indice = indice - quarter; //ao inves de ordenar para frente ele vai voltar (indice) e ordenar a partir de lá
-            }
-            std::sort(backup_data.begin() + indice, backup_data.begin() + indice + (backup_data.size()/4));*/
         }
         else if(current_scenario == sorted_50){
             generate_sorted_data(current_size, 0.50);
-             /*for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = random_generation(current_size);
-            }
-            unsigned long one_half = backup_data.size()/2;
-            unsigned long indice = random_generation(backup_data.size());
-            if(indice + one_half > backup_data.size()){
-                indice = indice - one_half; //ao inves de ordenar para frente ele vai voltar (indice) e ordenar a partir de lá
-            }
-            std::sort(backup_data.begin() + indice, backup_data.begin() + indice + (backup_data.size()/2));
-        */
         }
         else if(current_scenario == sorted_75){
             generate_sorted_data(current_size, 0.25);
-          /*  for(size_t i = 0; i < current_size; ++i){ //gerar o array aleatoriamente
-                backup_data[i] = i;
-            }
-            std::sort(backup_data.begin(), backup_data.end());*/
         }
 
     }
