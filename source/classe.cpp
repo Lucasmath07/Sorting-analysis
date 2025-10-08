@@ -85,7 +85,7 @@ class DataSet{
 
 
 
-    void generate_sorted_data(size_t current_size, double percent_to_unsort){
+    void generate_sorted_data(size_t current_size, double percent_to_unsort){ //função para gerar array semi ordenados não contíguos
       for(size_t i = 0; i< current_size; ++i){
         backup_data[i] = i;
       }
@@ -100,7 +100,7 @@ class DataSet{
 
       auto unsort_part = current_size * percent_to_unsort;
       for(size_t i =0; i < unsort_part-1; i+=2){
-        std::swap(backup_data[indices[i]], backup_data[indices[i+1]]);
+        std::swap(backup_data[indices[i]], backup_data[indices[i+1]]); //para não ser contíguo ele troca pares
       }
     }
 
@@ -209,9 +209,9 @@ int main(){
 
     SortingCollection sort_alg;
     DataSet<unsigned long> teste({
-      Scenario::no_desc,
+      //Scenario::no_desc,
       //Scenario::no_asc,
-      //Scenario::all_random,
+      Scenario::all_random,
       //Scenario::sorted_25,
       //Scenario::sorted_50,
       //Scenario::sorted_75
@@ -238,15 +238,23 @@ int main(){
             SortAlgorithmPtr current_alg = sort_alg.get_algorithm(0);
             for(unsigned long i = 0; i < sort_alg.get_algorithm_collection_size(); i++){
                 teste.restore_data(max_size);
+                auto* first = teste.get_data_begin();
+                auto* last = teste.get_data_end(max_size);
+                std::cout << "Dados gerados para o cenario '" << teste.get_current_scenario_name() << "':\n";
+                auto* it1 = first;
+                while (it1 != last){
+                    std::cout << *it1 << " ";
+                    ++it1;
+                }
                 std::cout << "Ordenando por: " << sort_alg.get_sort_name(i) << "\n";
                 current_alg = sort_alg.get_algorithm(i);
                 current_alg(teste.get_data_begin(),teste.get_data_end(max_size),small_cmp);
                 //teste.generate_data(max_size);
                 //teste.restore_data(max_size);
 
-                auto* first = teste.get_data_begin();
-                auto* last = teste.get_data_end(max_size);
-
+                first = teste.get_data_begin();
+                last = teste.get_data_end(max_size);
+                
                 std::cout << "Array ordenado: " << "\n";
                 auto* it = first;
                 while (it != last){
