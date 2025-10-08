@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 #include <random>
+#include <numeric>
 using std::function;
 
 //#include "lib/sorting.h"
@@ -60,7 +61,7 @@ class DataSet{
     //construtor que recebe o tamanho maximo para os vetores e o vetor de cenarios
     DataSet(const std::vector<Scenario>& scenarios,size_t max_size) : scenarios_to_test(scenarios), current_scenario_idc(0)
     {
-      test_data.resize(max_size);
+      test_data.resize(max_size); //modifica o tamanho do vector
       backup_data.resize(max_size);
     }
     
@@ -81,6 +82,28 @@ class DataSet{
       return Scenario_to_string(scenarios_to_test[current_scenario_idc]);
     }
 
+
+
+    void generate_sorted_data(size_t current_size, double percent_to_unsort){
+      for(size_t i = 0; i< current_size; ++i){
+        backup_data[i] = i;
+      }
+      std::vector<size_t> indices(current_size);
+      for(size_t i = 0; i< current_size; ++i){
+        indices[i] = i;
+      }
+
+      std::random_device rd;
+      std::mt19937 gen(rd());
+      std::shuffle(indices.begin(), indices.end(), gen);
+
+      auto unsort_part = current_size * percent_to_unsort;
+      for(size_t i =0; i < unsort_part-1; i+=2){
+        std::swap(backup_data[indices[i]], backup_data[indices[i+1]]);
+      }
+    }
+
+
     void generate_data(size_t current_size){ //metodo para gerar o cenario para o tamanho atual
         Scenario current_scenario = scenarios_to_test[current_scenario_idc];
         if(current_scenario == no_desc){
@@ -91,6 +114,7 @@ class DataSet{
 
         }
         else if(current_scenario == no_asc){
+
             for(size_t i = 0; i < current_size; ++i){
                 backup_data[i] = random_generation(current_size);
             }
@@ -103,8 +127,8 @@ class DataSet{
             }
         }
         else if(current_scenario == sorted_25){
-            
-            for(size_t i = 0; i < current_size; ++i){
+            generate_sorted_data(current_size, 0.75);
+            /*for(size_t i = 0; i < current_size; ++i){
                 backup_data[i] = random_generation(current_size);
             }
             unsigned long quarter = backup_data.size()/4;
@@ -112,10 +136,11 @@ class DataSet{
             if(indice + quarter > backup_data.size()){
                 indice = indice - quarter; //ao inves de ordenar para frente ele vai voltar (indice) e ordenar a partir de lá
             }
-            std::sort(backup_data.begin() + indice, backup_data.begin() + indice + (backup_data.size()/4));
+            std::sort(backup_data.begin() + indice, backup_data.begin() + indice + (backup_data.size()/4));*/
         }
         else if(current_scenario == sorted_50){
-             for(size_t i = 0; i < current_size; ++i){
+            generate_sorted_data(current_size, 0.50);
+             /*for(size_t i = 0; i < current_size; ++i){
                 backup_data[i] = random_generation(current_size);
             }
             unsigned long one_half = backup_data.size()/2;
@@ -124,27 +149,14 @@ class DataSet{
                 indice = indice - one_half; //ao inves de ordenar para frente ele vai voltar (indice) e ordenar a partir de lá
             }
             std::sort(backup_data.begin() + indice, backup_data.begin() + indice + (backup_data.size()/2));
-        
+        */
         }
         else if(current_scenario == sorted_75){
-            for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = random_generation(current_size);
+            generate_sorted_data(current_size, 0.25);
+          /*  for(size_t i = 0; i < current_size; ++i){ //gerar o array aleatoriamente
+                backup_data[i] = i;
             }
-            unsigned long sorted_part = backup_data.size()*(4.0/3.0);
-            unsigned long indice = random_generation(backup_data.size());
-            if(indice + sorted_part > backup_data.size()){
-                if (sorted_part > backup_data.size()){
-                    sorted_part = backup_data.size(); // segurança total
-                }
-                if (indice < sorted_part) {
-                    indice = 0; // evita underflow
-                } else {
-                    indice = indice - sorted_part;
-                }
-                indice = indice - sorted_part; //ao inves de ordenar para frente ele vai voltar (indice) e ordenar a partir de lá
-            }
-            std::sort(backup_data.begin() + indice, backup_data.begin() + indice + sorted_part);
-
+            std::sort(backup_data.begin(), backup_data.end());*/
         }
 
     }
@@ -188,7 +200,7 @@ int main(){
         
         std::cout << "Dados gerados para o cenario '" << teste.get_current_scenario_idc() << "':\n";
         auto* it = first;
-        while (it != last) {
+        while (it != last){
             std::cout << *it << " ";
             ++it;
         }
