@@ -30,6 +30,7 @@ using std::pow;
 using std::string;
 using std::to_string;
 
+using value_type = unsigned long;
 namespace sa { // sa = sorting algorithms
 /// Prints out the range to a string and returns it to the client.
 template <typename FwrdIt> std::string to_string(FwrdIt first, FwrdIt last) {
@@ -87,7 +88,8 @@ void radix(DataType *first, DataType *last, Comparator /*unused*/){
     
 
   } // for to traverse the digits.
-}
+
+
 //}}} RADIX SORT
 
 //{{{ INSERTION SORT
@@ -98,7 +100,7 @@ void insertion(DataType *first, DataType *last, Compare cmp) {
   while(fast != last){
    auto* runner =(fast);
 
-    while(cmp(first, runner) && cmp(*runner, *std::prev(runner))){
+    while(runner > first && cmp(*runner, *std::prev(runner))){
   
       std::iter_swap(runner, std::prev(runner));
 
@@ -193,7 +195,7 @@ void merge_helper(DataType* first, DataType* middle, DataType* last, Compare cmp
   long right_index = 0;
 
   while(left_index < n_left && right_index < n_right){
-    if(comp(vec_l[left_index], vec_r[right_index])){
+    if(cmp(vec_l[left_index], vec_r[right_index])){
       *first = vec_l[left_index];
       left_index++;
     }
@@ -223,9 +225,9 @@ void merge(DataType *first, DataType *last, Compare cmp) {
     }
     auto middle = first + (last - first) / 2;
     //divide em dois
-    merge(first,middle,comp);
-    merge (middle,last,comp);
-    merge_helper(first, middle, last, comp);
+    merge(first,middle,cmp);
+    merge (middle,last,cmp);
+    merge_helper(first, middle, last, cmp);
 }
 
 //}}} MERGE SORT
@@ -239,7 +241,7 @@ void quick(DataType *first, DataType *last, Compare comp) {
     }
     std::cout << "\n\n";
     //print(first, last);
-    pointer pivot = std::prev(last); 
+    auto pivot = std::prev(last); 
     
     auto i = std::prev(first);
     auto j = first;
@@ -253,9 +255,9 @@ void quick(DataType *first, DataType *last, Compare comp) {
     }
     std::iter_swap(std::next(i),pivot);
 
-    pointer posicao_pivot = pivot;
-    quicksort(first,posicao_pivot,cmp);
-    quicksort(posicao_pivot, last, cmp);
+    auto posicao_pivot = pivot;
+    quick(first,posicao_pivot,comp);
+    quick(posicao_pivot, last, comp);
 
 }
 //}}} QUICK SORT

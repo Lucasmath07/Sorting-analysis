@@ -10,9 +10,10 @@
 #include <vector>
 #include <random>
 #include <numeric>
+#include <fstream>
 using std::function;
 
-//#include "lib/sorting.h"
+#include "lib/sorting.h"
 
 enum Scenario{
 no_desc, //não decrescente
@@ -75,7 +76,7 @@ class DataSet{
       }
     }
 
-    std::string get_current_scenario_idc(){ //metodo para printar o cenario atual
+    std::string get_current_scenario_name(){ //metodo para printar o cenario atual
       if(has_ended()){
         return "finished";
       }
@@ -159,31 +160,106 @@ class DataSet{
 
 };
 
+
+using Compare = std::function<bool(const unsigned long&, const unsigned long&)>;
+using SortAlgorithmPtr = void (*)(unsigned long*, unsigned long*, Compare); //ponteiro para funções
+class SortingCollection{
+public:
+  SortingCollection(){
+    sorting_names = {
+      "radix",
+      "insertion",
+      "selection",
+      "bubble",
+      "shell",
+      "merge",
+      "quick"
+    };
+
+    sort_algorthms = {
+      sa::radix,
+      sa::insertion,
+      sa::selection,
+      sa::bubble,
+      sa::shell,
+      sa::merge,
+      sa::quick
+    };
+
+  }
+
+  std::string get_sort_name(size_t indice){
+    return sorting_names[indice];
+  }
+  SortAlgorithmPtr get_algorithm(size_t indice){
+    return sort_algorthms[indice];
+  }
+  unsigned long get_algorithm_collection_size(){
+    return sort_algorthms.size();
+  }
+
+private:
+  std::vector<std::string> sorting_names;
+  std::vector<SortAlgorithmPtr> sort_algorthms; 
+};
+
 int main(){
-    std::vector<Scenario> cenarios_de_teste{no_asc, no_desc, sorted_25, sorted_50, sorted_75};
+    //std::vector<Scenario> cenarios_de_teste{no_asc, no_desc, sorted_25, sorted_50, sorted_75};
     unsigned long max_size = 20;
-    DataSet<unsigned long> teste(cenarios_de_teste, max_size); 
-    teste.generate_data(max_size);
-    teste.restore_data(max_size);
-    //std::vector<unsigned long> print(teste.get_data_begin(),teste.get_data_end(max_size));
 
-    
+    SortingCollection sort_alg;
+    DataSet<unsigned long> teste({
+      Scenario::no_desc,
+      //Scenario::no_asc,
+      //Scenario::all_random,
+      //Scenario::sorted_25,
+      //Scenario::sorted_50,
+      //Scenario::sorted_75
+      }, max_size); 
+
+    Compare small_cmp = std::less<unsigned long>();
+    auto first = sort_alg;
+
+ 
     while(!teste.has_ended()){
-        teste.generate_data(max_size);
-        teste.restore_data(max_size);
-        auto* first = teste.get_data_begin();
-        auto* last = teste.get_data_end(max_size);
 
-        
-        std::cout << "Dados gerados para o cenario '" << teste.get_current_scenario_idc() << "':\n";
-        auto* it = first;
-        while (it != last){
-            std::cout << *it << " ";
-            ++it;
-        }
-        teste.next();
-        std::cout << "\n\n";
-    }
+            teste.generate_data(max_size);
+            teste.restore_data(max_size);
+            auto* first = teste.get_data_begin();
+            auto* last = teste.get_data_end(max_size);
+
+            std::cout << "Dados gerados para o cenario '" << teste.get_current_scenario_name() << "':\n";
+            auto* it = first;
+            while (it != last){
+                std::cout << *it << " ";
+                ++it;
+            }
+            std::cout << "\n";
+            SortAlgorithmPtr current_alg = sort_alg.get_algorithm(0);
+            for(unsigned long i = 0; i < sort_alg.get_algorithm_collection_size(); i++){
+                teste.restore_data(max_size);
+                std::cout << "Ordenando por: " << sort_alg.get_sort_name(i) << "\n";
+                current_alg = sort_alg.get_algorithm(i);
+                current_alg(teste.get_data_begin(),teste.get_data_end(max_size),small_cmp);
+                //teste.generate_data(max_size);
+                //teste.restore_data(max_size);
+
+                auto* first = teste.get_data_begin();
+                auto* last = teste.get_data_end(max_size);
+
+                std::cout << "Array ordenado: " << "\n";
+                auto* it = first;
+                while (it != last){
+                    std::cout << *it << " ";
+                    ++it;
+                }
+                std::cout<< "\n\n";
+            }
+            
+          
+          teste.next();
+          std::cout << "\n\n";
+      }
 
 
     return 0;

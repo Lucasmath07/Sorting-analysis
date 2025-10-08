@@ -13,6 +13,9 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <random>
+#include <numeric>
+#include <fstream>
 using std::function;
 
 #include "lib/sorting.h"
@@ -70,13 +73,10 @@ struct FormattingOptions {
 constexpr bool compare(const int &a, const int &b) { return (a < b); }
 
 
-
-
-
 enum Scenario{
 no_desc, //não decrescente
 no_asc, //não crescente
-random,
+all_random,
 sorted_25,
 sorted_50,
 sorted_75
@@ -89,7 +89,7 @@ std::string Scenario_to_string(Scenario s){
     else if(s == no_asc){
       return "no ascending";
     }
-    else if(s == random){
+    else if(s == all_random){
       return "all random";
     }
     else if(s == sorted_25){
@@ -106,18 +106,26 @@ std::string Scenario_to_string(Scenario s){
     }
 
 }
+
+unsigned long random_generation( unsigned long current_size){
+    static std::random_device rd;  
+    static std::mt19937 gen(rd()); 
+    std::uniform_int_distribution<> distrib(0, current_size);
+    return distrib(gen);
+    
+}
 template <typename Data>
 class DataSet{
   public:
     //construtor que recebe o tamanho maximo para os vetores e o vetor de cenarios
     DataSet(const std::vector<Scenario>& scenarios,size_t max_size) : scenarios_to_test(scenarios), current_scenario_idc(0)
     {
-      test_data.resize(max_size);
+      test_data.resize(max_size); //modifica o tamanho do vector
       backup_data.resize(max_size);
     }
     
     bool has_ended(){ //metodo para saber os cenarios acabaram
-      ruturn current_scenario_idc >= scenarios_to_test.size(); //se não há mais cenarios para testar
+      return current_scenario_idc >= scenarios_to_test.size(); //se não há mais cenarios para testar
     }
 
     void next(){ //metodo para avançar para o próximo cenario
@@ -126,33 +134,65 @@ class DataSet{
       }
     }
 
-    std::string get_current_scenario_idc(){ //metodo para printar o cenario atual
+    std::string get_current_scenario_name(){ //metodo para printar o cenario atual
       if(has_ended()){
         return "finished";
       }
-      return Scenario_to_string(current_scenario_idc);
+      return Scenario_to_string(scenarios_to_test[current_scenario_idc]);
     }
+
+
+
+    void generate_sorted_data(size_t current_size, double percent_to_unsort){
+      for(size_t i = 0; i< current_size; ++i){
+        backup_data[i] = i;
+      }
+      std::vector<size_t> indices(current_size);
+      for(size_t i = 0; i< current_size; ++i){
+        indices[i] = i;
+      }
+
+      std::random_device rd;
+      std::mt19937 gen(rd());
+      std::shuffle(indices.begin(), indices.end(), gen);
+
+      auto unsort_part = current_size * percent_to_unsort;
+      for(size_t i =0; i < unsort_part-1; i+=2){
+        std::swap(backup_data[indices[i]], backup_data[indices[i+1]]);
+      }
+    }
+
 
     void generate_data(size_t current_size){ //metodo para gerar o cenario para o tamanho atual
         Scenario current_scenario = scenarios_to_test[current_scenario_idc];
         if(current_scenario == no_desc){
-          
+            for(size_t i = 0; i < current_size; ++i){
+                backup_data[i] = random_generation(current_size);
+            }
+            std::sort(backup_data.data(),backup_data.data()+current_size);
 
         }
         else if(current_scenario == no_asc){
 
-        }
-        else if(current_scenario == random){
+            for(size_t i = 0; i < current_size; ++i){
+                backup_data[i] = random_generation(current_size);
+            }
+            std::sort(backup_data.data(), backup_data.data()+current_size, std::greater<unsigned long>()); //ordena na ordem decrescente
 
+        }
+        else if(current_scenario == all_random){
+            for(size_t i = 0; i < current_size; ++i){
+                backup_data[i] = random_generation(current_size);
+            }
         }
         else if(current_scenario == sorted_25){
-      
+            generate_sorted_data(current_size, 0.75);
         }
         else if(current_scenario == sorted_50){
-
+            generate_sorted_data(current_size, 0.50);
         }
         else if(current_scenario == sorted_75){
-
+            generate_sorted_data(current_size, 0.25);
         }
 
     }
@@ -161,11 +201,11 @@ class DataSet{
       std::copy(backup_data.begin(),backup_data.begin() + current_size, test_data.begin()); //copia os dados originais somente até onde foi modifcado para o vetor test_data
     }
 
-    Data get_data_begin(){
-      return test_data.begin(); 
+    Data* get_data_begin(){
+      return test_data.data(); 
     }
-    Data get_data_end(size_t current_size){
-      return test_data.begin() + current_size;
+    Data* get_data_end(size_t current_size){
+      return test_data.data() + current_size;
     }
 
 
@@ -179,6 +219,47 @@ class DataSet{
 };
 
 
+using Compare = std::function<bool(const unsigned long&, const unsigned long&)>;
+using SortAlgorithmPtr = void (*)(unsigned long*, unsigned long*, Compare); //ponteiro para funções
+class SortingCollection{
+public:
+  SortingCollection(){
+    sorting_names = {
+      "radix",
+      "insertion",
+      "selection",
+      "bubble",
+      "shell",
+      "merge",
+      "quick"
+    };
+
+    sort_algorthms = {
+      sa::radix,
+      sa::insertion,
+      sa::selection,
+      sa::bubble,
+      sa::shell,
+      sa::merge,
+      sa::quick
+    };
+
+  }
+
+  std::string get_sort_name(size_t indice){
+    return sorting_names[indice];
+  }
+  SortAlgorithmPtr get_algorithm(size_t indice){
+    return sort_algorthms[indice];
+  }
+  unsigned long get_algorithm_collection_size(){
+    return sort_algorthms.size();
+  }
+
+private:
+  std::vector<std::string> sorting_names;
+  std::vector<SortAlgorithmPtr> sort_algorthms; 
+};
 
 
 
