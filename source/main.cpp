@@ -55,8 +55,8 @@ void print_diff(const std::chrono::time_point<std::chrono::steady_clock> &start,
 /// The running options
 struct RunningOptions {
   constexpr static size_t min_sample_sz{256};     //!< Minimum sample size.
-  constexpr static size_t max_sample_sz{1048576}; //!< Maximum sample size.
-  constexpr static int n_samples{33}; //!< The number of samples to collect.
+  constexpr static size_t max_sample_sz{262144}; //!< Maximum sample size.
+  constexpr static int n_samples{29}; //!< The number of samples to collect.
   constexpr static short n_runs{5};   //!< How many runs per average.
   /// Returns the sample size step, based on the `[min,max]` sample sizes and #
   /// of samples.
@@ -72,7 +72,7 @@ struct FormattingOptions {
 };
 
 /// Comparison function for the test experiment.
-constexpr bool compare(const int &a, const int &b) { return (a < b); }
+constexpr bool compare(const unsigned long &a, const unsigned long &b) { return (a < b); }
 
 
 enum Scenario{
@@ -109,13 +109,6 @@ std::string Scenario_to_string(Scenario s){
 
 }
 
-unsigned long random_generation( unsigned long current_size){
-    static std::random_device rd;  
-    static std::mt19937 gen(rd()); 
-    std::uniform_int_distribution<> distrib(0, current_size);
-    return distrib(gen);
-    
-}
 template <typename Data>
 class DataSet{
   public:
@@ -160,32 +153,30 @@ class DataSet{
 
       size_t unsort_part = current_size * percent_to_unsort; //ve a quantidade para desordenar
       for(size_t i =0; i < unsort_part-1; i+=2){
-        std::swap(backup_data[indices[i]], backup_data[indices[i+1]]); //troca com valor aleatorio do indince
+        std::swap(backup_data[indices[i]], backup_data[indices[i+1]]); //troca com valor aleatorio do indice
       }
     }
 
 
     void generate_data(size_t current_size){ //metodo para gerar o cenario para o tamanho atual
         Scenario current_scenario = scenarios_to_test[current_scenario_idc];
-        if(current_scenario == no_desc){ //confirmar com Selan
-            for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = random_generation(current_size); 
-            }
-            std::sort(backup_data.data(),backup_data.data()+current_size);
-
+        if(current_scenario == no_desc){ 
+            std::iota(backup_data.begin(),backup_data.end(),10000000);
         }
-        else if(current_scenario == no_asc){  //confirmar com Selan
+        else if(current_scenario == no_asc){ 
 
-            for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = random_generation(current_size);
-            }
+            std::iota(backup_data.begin(),backup_data.end(),10000000);
             std::sort(backup_data.data(), backup_data.data()+current_size, std::greater<unsigned long>()); //ordena na ordem decrescente
 
         }
-        else if(current_scenario == all_random){ //confirmar com Selan
-            for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = random_generation(current_size);
-            }
+        else if(current_scenario == all_random){ 
+            std::iota(backup_data.begin(),backup_data.end(),10000000);
+
+            std::random_device rd;
+            std::mt19937 gen(rd());
+            std::shuffle(backup_data.begin(), backup_data.end(), gen);
+
+
         }
         else if(current_scenario == sorted_25){
             generate_sorted_data(current_size, 0.75);
@@ -282,35 +273,82 @@ private:
 
 //== The main function, entry point.
 int main(int argc, char *argv[]) {
-    constexpr unsigned long max_size = 4096;
-    constexpr unsigned long min_size = 256;
-    constexpr int n_samples = 10;
-    constexpr int n_runs = 5;
+    RunningOptions run_options;
+    FormattingOptions formatting;
 
     //cenários de teste
     DataSet<value_type> teste({
-        no_desc,  
-        no_asc, 
+        //no_desc,  
+        //no_asc, 
         all_random,
         sorted_25,
         sorted_50,
         sorted_75
-    }, max_size);
+    }, run_options.max_sample_sz);
 
     //algoritmos de ordenação para testar
     SortingCollection collection_algorithm({
-        "radix",
-        "insertion",
-        "selection",
-        "bubble",
+        //"radix",
+        //"insertion",
+        //"selection",
+        //"bubble",
         "shell",
-        "merge",
-        "quick"
+        //"merge"
+        //"quick"
         
     });
 
-    Compare small_cmp = std::less<value_type>();
 
+    while(!teste.has_ended()){
+      std::string filename = "output"+teste.get_current_scenario_name()+".dat";//muda o nome do arquivo a cada cenario de teste
+      std::ofstream out_file(filename);
+
+      if(!out_file.is_open()){
+        exit(EXIT_FAILURE);
+      }
+
+      std::cout << "Executando cenário: " << teste.get_current_scenario_name() << "\n";
+
+      out_file << " # Tamanho";
+      for(size_t i = 0; i < collection_algorithm.get_algorithm_collection_size();i++){ //escreve o nome dos algoritmos que estão sendo analisados
+        out_file << std::setw(formatting.field_width) << collection_algorithm.get_sort_name(i);
+      }
+      out_file << "\n";
+
+      unsigned long step = run_options.sample_step();
+
+      for(size_t i = 0; i < run_options.n_samples;i++){
+        
+        //teste.restore_data(size);
+        unsigned long current_size = run_options.min_sample_sz + i*step; //atualiza o tamanho atual
+        teste.generate_data(current_size);
+
+        out_file <<  std::setw(formatting.field_width) << current_size;
+
+        for(size_t alg = 0; alg < collection_algorithm.get_algorithm_collection_size();alg++){
+          SortAlgorithmPtr algorithm_test = collection_algorithm.get_algorithm(alg); //ponteiro para função recebe o valor(tipo função) do algoritmo atual
+          
+          std::chrono::duration<double> time(0.0);
+          
+          for(int run = 0; run < run_options.n_runs; run++){ //roda cada algoritmo 5 vezes para pegar a media de tempo
+            teste.restore_data(current_size);
+
+            auto start = std::chrono::steady_clock::now();
+            algorithm_test(teste.get_data_begin(),teste.get_data_end(current_size),compare);
+            auto end = std::chrono::steady_clock::now();
+
+            std::chrono::duration<double, std::milli> duration = end - start;
+
+            time += time + (duration-time)/(run+1.0); //media incremental 
+          }
+          out_file << std::setw(formatting.field_width) << std::fixed << std::setprecision(formatting.precision) <<time.count(); //fixa o valor do tempo com 3 casas deciamais
+        }
+        out_file << "\n";
+      }
+      out_file.close();
+      std::cout << "Cenário: " << teste.get_current_scenario_name() << " 100% executado.\n\n";
+      teste.next(); //avança para o próximo cenário 
+    }
     
     return EXIT_SUCCESS;
 }
