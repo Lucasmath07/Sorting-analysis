@@ -3,12 +3,22 @@
 \subsection{Materiais}
 
 \begin{itemize}
-    \item Inserir materiais.
+    \item \textbf{Computador}: xxxxx
+    \item \textbf{Sistema Operacional}: Linux
+    \item \textbf{Compilador}: g++
+    \item \textbf{Linguagem}: C++ com bibliotecas padrão
+    \item \textbf{Ferramentas}: Git, CMake, Gnuplot para geração de gráficos
 \end{itemize}
 
 \subsection{Metodologia}
 
-Inserir texto. Exemplo de figura e de citação de figura no texto: Figura (\ref{fCil}).
+O experimento foi conduzido seguindo a metodologia de análise empírica, onde cada 
+algoritmo foi executado múltiplas vezes para diferentes tamanhos de entrada, calculando-se 
+a média do tempo de execução.
+
+Foram implementados sete algoritmos de ordenação, todos seguindo a mesma interface para 
+permitir comparação direta. Os testes foram realizados em seis cenários distintos, 
+simulando situações reais de aplicação.
 
 \begin{figure}[H]
     \centering
@@ -21,27 +31,24 @@ Inserir texto. Exemplo de figura e de citação de figura no texto: Figura (\ref
 
 \subsection{Medições}
 
-Inserir texto. Exemplo de tabela e citação de tabela: tabela (\ref{tCilPaq}).
+Para cada combinação de algoritmo, cenário e tamanho de amostra, foram realizadas 5 execuções, 
+calculando-se a média aritmética dos tempos.
 
-% Tabela de Dimensões do Cilindro
 \begin{table}[H]
 \centering
-\caption{Medições das dimensões do cilindro realizadas com o paquímetro.}
-\label{tCilPaq}
-\begin{tabular}{ccc}
+\caption{Algoritmos de ordenação implementados e suas complexidades teóricas}
+\label{tAlgoritmos}
+\begin{tabular}{|l|l|l|}
 \hline
-Medidas (i) & Altura (mm) & Diâmetro(mm)\\
+\textbf{Algoritmo} & \textbf{Complexidade} & \textbf{Categoria} \\
 \hline
-1 & 24,55 & 24,65 \\
-2 & 24,60 & 24,65 \\
-3 & 24,45 & 24,75 \\
-4 & 24,45 & 24,65 \\
-5 & 24,60 & 24,75 \\
-6 & 24,60 & 24,5 \\
-7 & 24,60 & 24,7 \\
-8 & 24,60 & 24,65 \\
-9 & 24,60 & 24,65 \\
-10 & 24,60 & 24,5\\
+Insertion Sort & O(n²) & Quadrático \\
+Selection Sort & O(n²) & Quadrático \\
+Bubble Sort & O(n²) & Quadrático \\
+Shell Sort & O(n log n) - O(n²) & Intermediário \\
+Merge Sort & O(n log n) & Log-linear \\
+Quick Sort & O(n log n) & Log-linear \\
+Radix Sort & O(nk) & Linear por dígitos \\
 \hline
 \end{tabular}\\
 \autoria
