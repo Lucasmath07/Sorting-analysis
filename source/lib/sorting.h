@@ -234,30 +234,40 @@ void merge(DataType *first, DataType *last, Compare cmp) {
 
 //{{{ QUICK SORT
 /// Quick sort implementation.
+
 template <typename DataType, typename Compare>
-void quick(DataType *first, DataType *last, Compare comp) {
+void quick(DataType *first, DataType *last, Compare comp){
   if(std::distance(first,last) < 2){
         return;
     }
-    std::cout << "\n\n";
-    //print(first, last);
-    auto pivot = std::prev(last); 
     
-    auto i = std::prev(first);
-    auto j = first;
-    while(j != last){
-        if(comp(*j, *pivot)){
-            ++i;
-            std::iter_swap(i,j);
-            //print(first,last);
+    //print(first, last);
+    DataType pivot_value = *first;
+    
+    auto i = first;
+    auto j = std::prev(last);
+    while (i <= j) {
+        
+        while(comp(*i, pivot_value)){//vai movendo i para a direita enquanto os elementos forem menores que o pivo
+            i++;
         }
-        ++j;
+        
+        while(comp(pivot_value, *j)){//move j para a esquerda enquanto os elementos forem maiores que o pivo
+            j--;
+        }
+        
+        if(i <= j){ //se os ponteiros ainda não se cruzaram troca os elementos de lugar
+            std::iter_swap(i, j);
+            i++;
+            j--;
+        }
     }
-    std::iter_swap(std::next(i),pivot);
-
-    auto posicao_pivot = pivot;
-    quick(first,posicao_pivot,comp);
-    quick(posicao_pivot, last, comp);
+    if(first < j){
+        quick(first, j + 1, comp); //ordena a partição da esquerda
+    }
+    if(i < last){
+        quick(i, last, comp);//ordena a partição da direita
+    }
 
 }
 //}}} QUICK SORT

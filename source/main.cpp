@@ -16,20 +16,22 @@
 #include <random>
 #include <numeric>
 #include <fstream>
+#include <map>
 using std::function;
 
 #include "lib/sorting.h"
 
 //== ALIASES
-
 /// Data type we are working with.
-using value_type = long int;
+using value_type = unsigned long;
 /// Size type.
 using size_type = long int;
 /// Comparator alias (necessary to create a SortingCollection object).
 using Comparator = std::function<bool(const value_type &, const value_type &)>;
 /// Alias for duration measurement.
 using duration_t = std::chrono::duration<double>;
+
+using Compare = std::function<bool(const unsigned long&, const unsigned long&)>;
 
 //== FUNCTION IMPLEMENTATION.
 
@@ -84,22 +86,22 @@ sorted_75
 
 std::string Scenario_to_string(Scenario s){
     if(s == no_desc){
-      return "no descending";
+      return "no_descending";
     }
     else if(s == no_asc){
-      return "no ascending";
+      return "no_ascending";
     }
     else if(s == all_random){
-      return "all random";
+      return "all_random";
     }
     else if(s == sorted_25){
-      return "sorted 25%";
+      return "sorted_25%";
     }
     else if(s == sorted_50){
-      return "sorted 50%";
+      return "sorted_50%";
     }
     else if(s == sorted_75){
-      return "sorted 75%";
+      return "sorted_75%";
     }
     else{
       return "nothing";
@@ -143,12 +145,12 @@ class DataSet{
 
 
 
-    void generate_sorted_data(size_t current_size, double percent_to_unsort){
-      for(size_t i = 0; i< current_size; ++i){
+    void generate_sorted_data(size_t current_size, double percent_to_unsort){ //metodo para gerar os arrays parcialmente ordenados seguindo relatorio
+      for(size_t i = 0; i< current_size; ++i){ //cria o array ordenado
         backup_data[i] = i;
       }
-      std::vector<size_t> indices(current_size);
-      for(size_t i = 0; i< current_size; ++i){
+      std::vector<size_t> indices(current_size); 
+      for(size_t i = 0; i< current_size; ++i){ //cria o array I ordenado
         indices[i] = i;
       }
 
@@ -156,23 +158,23 @@ class DataSet{
       std::mt19937 gen(rd());
       std::shuffle(indices.begin(), indices.end(), gen);
 
-      auto unsort_part = current_size * percent_to_unsort;
+      size_t unsort_part = current_size * percent_to_unsort; //ve a quantidade para desordenar
       for(size_t i =0; i < unsort_part-1; i+=2){
-        std::swap(backup_data[indices[i]], backup_data[indices[i+1]]);
+        std::swap(backup_data[indices[i]], backup_data[indices[i+1]]); //troca com valor aleatorio do indince
       }
     }
 
 
     void generate_data(size_t current_size){ //metodo para gerar o cenario para o tamanho atual
         Scenario current_scenario = scenarios_to_test[current_scenario_idc];
-        if(current_scenario == no_desc){
+        if(current_scenario == no_desc){ //confirmar com Selan
             for(size_t i = 0; i < current_size; ++i){
-                backup_data[i] = random_generation(current_size);
+                backup_data[i] = random_generation(current_size); 
             }
             std::sort(backup_data.data(),backup_data.data()+current_size);
 
         }
-        else if(current_scenario == no_asc){
+        else if(current_scenario == no_asc){  //confirmar com Selan
 
             for(size_t i = 0; i < current_size; ++i){
                 backup_data[i] = random_generation(current_size);
@@ -180,7 +182,7 @@ class DataSet{
             std::sort(backup_data.data(), backup_data.data()+current_size, std::greater<unsigned long>()); //ordena na ordem decrescente
 
         }
-        else if(current_scenario == all_random){
+        else if(current_scenario == all_random){ //confirmar com Selan
             for(size_t i = 0; i < current_size; ++i){
                 backup_data[i] = random_generation(current_size);
             }
@@ -219,32 +221,31 @@ class DataSet{
 };
 
 
-using Compare = std::function<bool(const unsigned long&, const unsigned long&)>;
+
+
+
 using SortAlgorithmPtr = void (*)(unsigned long*, unsigned long*, Compare); //ponteiro para funções
 class SortingCollection{
 public:
-  SortingCollection(){
-    sorting_names = {
-      "radix",
-      "insertion",
-      "selection",
-      "bubble",
-      "shell",
-      "merge",
-      "quick"
+  SortingCollection(const std::vector<std::string>& algorithms_to_test){
+    std::map<std::string, SortAlgorithmPtr> test_alg = {
+        {"radix", sa::radix<value_type,Compare>},
+        {"insertion", sa::insertion<value_type,Compare>},
+        {"selection", sa::selection<value_type,Compare>},
+        {"bubble",  sa::bubble<value_type,Compare>},
+        {"shell", sa::shell<value_type,Compare>},
+        {"merge", sa::merge<value_type,Compare>},
+        {"quick", sa::quick<value_type,Compare>}
     };
-
-    sort_algorthms = {
-      sa::radix,
-      sa::insertion,
-      sa::selection,
-      sa::bubble,
-      sa::shell,
-      sa::merge,
-      sa::quick
-    };
+    for(auto& algs : algorithms_to_test){
+      if(test_alg.count(algs)){ //se tem um elemento no map com esse nome
+        sorting_names.push_back(algs);
+        sort_algorthms.push_back(test_alg[algs]); //passando a chave e recebendo o valor
+      }
+    }
 
   }
+  
 
   std::string get_sort_name(size_t indice){
     return sorting_names[indice];
@@ -255,10 +256,12 @@ public:
   unsigned long get_algorithm_collection_size(){
     return sort_algorthms.size();
   }
+ 
 
 private:
   std::vector<std::string> sorting_names;
   std::vector<SortAlgorithmPtr> sort_algorthms; 
+ 
 };
 
 
@@ -279,80 +282,35 @@ private:
 
 //== The main function, entry point.
 int main(int argc, char *argv[]) {
-    unsigned long max_size = 10000;
-    std::vector<Scenario> testes{no_asc,no_desc,sorted_25};
-    DataSet<unsigned long> teste(testes, max_size);
+    constexpr unsigned long max_size = 4096;
+    constexpr unsigned long min_size = 256;
+    constexpr int n_samples = 10;
+    constexpr int n_runs = 5;
 
+    //cenários de teste
+    DataSet<value_type> teste({
+        no_desc,  
+        no_asc, 
+        all_random,
+        sorted_25,
+        sorted_50,
+        sorted_75
+    }, max_size);
 
+    //algoritmos de ordenação para testar
+    SortingCollection collection_algorithm({
+        "radix",
+        "insertion",
+        "selection",
+        "bubble",
+        "shell",
+        "merge",
+        "quick"
+        
+    });
 
+    Compare small_cmp = std::less<value_type>();
 
     
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  std::ostringstream data_line;
-  // TODO: Create DataSets here.
-  DataSet<value_type> dataset{ALL_RANDOM, SORTED_25};
-  // TODO: Define the list of sorting alg. to run.
-  SortingCollection<value_type, Comparator> collection_algorithm{insertion,
-                                                                 selection};
-
-  // FOR EACH DATA SCENARIO DO...
-  while (not dataset.has_ended()) {
-    // Open the output file for this dataset sceneario.
-    // TODO... out_file
-
-    // Sample step defines the increase in size for each new array.
-    size_type sample_step{RunningOptions::sample_step()};
-    // FOR EACH SAMPLE SIZE DO...
-    for (auto ns{0}; ns < RunningOptions::n_samples; ++ns) {
-      // FOR EACH SORTING ALGORITHM DO...
-      while (not collection_algorithm.has_ended()) {
-        // Reset the duration mean
-        duration_t elapsed_time_mean{0.0};
-        // Get a pointer to the algorithm to run in the list.
-        curr_sorting_algo = collection_algorithm.get_algo_code();
-        // Run each algorithm 'n_run' times and calculate a sample avarage for
-        // each dependent variable.
-        // FOR EACH RUN DO...
-        for (auto ct_run(0); ct_run < RunningOptions::n_runs; ++ct_run) {
-          auto start = std::chrono::steady_clock::now();
-          //================================================================================
-          curr_sorting_algo(dataset.begin_data(), dataset.end_data(), compare);
-          //================================================================================
-          auto end = std::chrono::steady_clock::now();
-          auto diff(end - start);
-          // -------------------------------------------------------------------------------
-          // Calculating a running sample average.
-          elapsed_time_mean =
-              elapsed_time_mean +
-              (diff - elapsed_time_mean) / static_cast<double>(ct_run + 1);
-        }
-        // TODO: Store the formatted elapsed time in the data line information.
-        data_line << std::chrono::duration<double, std::milli>(elapsed_time_mean.count());
-      }
-      // DATA COLLECTION FOR THIS SAMPLE SIZE (ROW) ENDS HERE.
-      // Send out data line to the output file.
-      out_file << data_line.str() << '\n';
-      // Reset dataline for the next row (sample size).
-      data_line.str("");
-    }
-    // Go to the next active scenario.
-    dataset.next();
-    // Close the file corresponding to this dataset.
-    out_file.close();
-  } // Loop data scenarios.
-
-  return EXIT_SUCCESS;
+    return EXIT_SUCCESS;
 }

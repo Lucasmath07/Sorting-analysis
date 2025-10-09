@@ -11,6 +11,7 @@
 #include <random>
 #include <numeric>
 #include <fstream>
+#include <map>
 using std::function;
 
 #include "lib/sorting.h"
@@ -157,7 +158,6 @@ class DataSet{
 
     std::vector<Scenario> scenarios_to_test;
     size_t current_scenario_idc; //indice do scenario que está sendo testado
-
 };
 
 
@@ -165,28 +165,25 @@ using Compare = std::function<bool(const unsigned long&, const unsigned long&)>;
 using SortAlgorithmPtr = void (*)(unsigned long*, unsigned long*, Compare); //ponteiro para funções
 class SortingCollection{
 public:
-  SortingCollection(){
-    sorting_names = {
-      "radix",
-      "insertion",
-      "selection",
-      "bubble",
-      "shell",
-      "merge",
-      "quick"
+  SortingCollection(const std::vector<std::string>& algorithms_to_test){
+    std::map<std::string, SortAlgorithmPtr> test_alg = {
+        {"radix", sa::radix<value_type,Compare>},
+        {"insertion", sa::insertion<value_type,Compare>},
+        {"selection", sa::selection<value_type,Compare>},
+        {"bubble",  sa::bubble<value_type,Compare>},
+        {"shell", sa::shell<value_type,Compare>},
+        {"merge", sa::merge<value_type,Compare>},
+        {"quick", sa::quick<value_type,Compare>}
     };
-
-    sort_algorthms = {
-      sa::radix,
-      sa::insertion,
-      sa::selection,
-      sa::bubble,
-      sa::shell,
-      sa::merge,
-      sa::quick
-    };
+    for(auto& algs : algorithms_to_test){
+      if(test_alg.count(algs)){ //se tem um elemento no map com esse nome
+        sorting_names.push_back(algs);
+        sort_algorthms.push_back(test_alg[algs]); //passando a chave e recebendo o valor
+      }
+    }
 
   }
+  
 
   std::string get_sort_name(size_t indice){
     return sorting_names[indice];
@@ -197,17 +194,22 @@ public:
   unsigned long get_algorithm_collection_size(){
     return sort_algorthms.size();
   }
+ 
 
 private:
   std::vector<std::string> sorting_names;
   std::vector<SortAlgorithmPtr> sort_algorthms; 
+ 
 };
+
 
 int main(){
     //std::vector<Scenario> cenarios_de_teste{no_asc, no_desc, sorted_25, sorted_50, sorted_75};
     unsigned long max_size = 20;
 
-    SortingCollection sort_alg;
+    SortingCollection sort_alg({
+      "merge"
+    });
     DataSet<unsigned long> teste({
       //Scenario::no_desc,
       //Scenario::no_asc,
