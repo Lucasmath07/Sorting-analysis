@@ -6,16 +6,60 @@ blablabla
 blablabla
 
 \subsection{Comparação: Radix Sort vs Algoritmos Baseados em Comparação}
-blablabla
+
+A análise dos resultados demonstra que o Radix Sort apresenta desempenho superior 
+aos algoritmos baseados em comparação na maioria dos cenários testados. Como evidenciado
+nas Figuras \ref{fig:ale_log}, \ref{fig:75_log}, \ref{fig:50_log} e \ref{fig:25_log}, o
+Radix Sort manteve tempos de execução consistentemente menores que tanto o Merge Sort 
+quanto o Quick Sort.
+
+Embora em dados inversos (Figura \ref{fig:inv_log}) tenha sido observada
+uma aproximação momentânea entre as curvas de performance, o Radix Sort 
+manteve sua vantagem ao longo da maioria dos tamanhos de amostra. Esta superioridade
+é particularmente notável em cenários de dados semi-ordenados, onde o algoritmo demonstrou
+eficiência significativa.
 
 \subsection{Quick Sort vs Merge Sort na Prática}
-blablabla
+
+A análise dos resultados indica que o Quick Sort tende a apresentar desempenho 
+superior ao Merge Sort na maioria dos cenários testados. Em dados aleatórios 
+(Figura \ref{fig:ale_log}) e semi-ordenados (Figuras \ref{fig:75_log}, 
+\ref{fig:50_log}, \ref{fig:25_log}), o Quick Sort manteve tempos de execução
+consistentemente menores.
+
+Surpreendentemente, mesmo em dados ordenados (Figura \ref{fig:ord_log}), onde 
+teoricamente poderia enfrentar seu pior caso, o Quick Sort preservou vantagem
+de performance sobre o Merge Sort. Este comportamento sugere que a implementação 
+utilizada pode ter incorporado estratégias de seleção de pivô que mitigam os problemas 
+clássicos do algoritmo.
+
+Os resultados suportam a noção de que, nas condições testadas, o
+Quick Sort geralmente supera o Merge Sort em eficiência prática, 
+embora a diferença possa variar conforme as características específicas 
+dos dados de entrada.
 
 \subsection{Comportamentos Inesperados}
-blablabla
+
+O que chamou atenção foi o comportamento do Radix Sort com dados inversos, que mostrou 
+uma aproximação inesperada com outros algoritmos em certos tamanhos de amostra, 
+diferente do padrão estável esperado.
+
+Também se observa que o Shell Sort se mostrou mais competitivo em dados 
+ordenados e inversos do que nos demais cenários, onde seu desempenho 
+foi mais modesto.
 
 \subsection{Estimativa para Grandes Volumes}
 blablabla
 
 \subsection{Compatibilidade Teórico-Empírica}
-blablabla
+Os resultados obtidos apresentam boa aderência às previsões teóricas de complexidade assintótica.
+Os algoritmos O(n log n) demonstraram curvas de crescimento compatíveis com seu comportamento 
+esperado, mantendo a relação prevista entre tamanho de entrada e tempo de execução.
+
+O Radix Sort, por sua vez, seguiu o padrão O(nk) característico, com crescimento linear 
+proporcional ao número de dígitos, confirmando sua natureza distinta dos algoritmos 
+baseados em comparação.
+
+As pequenas variações observadas não comprometem a correspondência geral entre teoria e
+prática, indicando que os modelos teóricos fornecem boa aproximação do desempenho real 
+dos algoritmos.

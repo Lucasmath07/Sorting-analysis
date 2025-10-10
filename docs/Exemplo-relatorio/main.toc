@@ -5,20 +5,20 @@
 \contentsline {section}{\numberline {2}Método}{4}{}%
 \contentsline {subsection}{\numberline {2.1}Materiais}{4}{}%
 \contentsline {subsection}{\numberline {2.2}Metodologia}{4}{}%
-\contentsline {subsection}{\numberline {2.3}Medições}{5}{}%
-\contentsline {section}{\numberline {3}Resultados}{6}{}%
-\contentsline {subsection}{\numberline {3.1}Cenário: Dados Ordenados}{6}{}%
-\contentsline {subsection}{\numberline {3.2}Cenário: Dados Inversos}{7}{}%
-\contentsline {subsection}{\numberline {3.3}Cenário: Dados Aleatórios}{9}{}%
-\contentsline {subsection}{\numberline {3.4}Cenário: 75\% Ordenado}{11}{}%
-\contentsline {subsection}{\numberline {3.5}Cenário: 50\% Ordenado}{13}{}%
-\contentsline {subsection}{\numberline {3.6}Cenário: 25\% Ordenado}{15}{}%
-\contentsline {section}{\numberline {4}Discussão}{18}{}%
-\contentsline {subsection}{\numberline {4.1}Análise Geral dos Resultados}{18}{}%
-\contentsline {subsection}{\numberline {4.2}Recomendações por Cenário}{18}{}%
-\contentsline {subsection}{\numberline {4.3}Comparação: Radix Sort vs Algoritmos Baseados em Comparação}{18}{}%
-\contentsline {subsection}{\numberline {4.4}Quick Sort vs Merge Sort na Prática}{18}{}%
-\contentsline {subsection}{\numberline {4.5}Comportamentos Inesperados}{18}{}%
+\contentsline {subsection}{\numberline {2.3}Medições}{4}{}%
+\contentsline {section}{\numberline {3}Resultados}{5}{}%
+\contentsline {subsection}{\numberline {3.1}Cenário: Dados Ordenados}{5}{}%
+\contentsline {subsection}{\numberline {3.2}Cenário: Dados Inversos}{6}{}%
+\contentsline {subsection}{\numberline {3.3}Cenário: Dados Aleatórios}{8}{}%
+\contentsline {subsection}{\numberline {3.4}Cenário: 75\% Ordenado}{10}{}%
+\contentsline {subsection}{\numberline {3.5}Cenário: 50\% Ordenado}{12}{}%
+\contentsline {subsection}{\numberline {3.6}Cenário: 25\% Ordenado}{14}{}%
+\contentsline {section}{\numberline {4}Discussão}{17}{}%
+\contentsline {subsection}{\numberline {4.1}Análise Geral dos Resultados}{17}{}%
+\contentsline {subsection}{\numberline {4.2}Recomendações por Cenário}{17}{}%
+\contentsline {subsection}{\numberline {4.3}Comparação: Radix Sort vs Algoritmos Baseados em Comparação}{17}{}%
+\contentsline {subsection}{\numberline {4.4}Quick Sort vs Merge Sort na Prática}{17}{}%
+\contentsline {subsection}{\numberline {4.5}Comportamentos Inesperados}{17}{}%
 \contentsline {subsection}{\numberline {4.6}Estimativa para Grandes Volumes}{18}{}%
 \contentsline {subsection}{\numberline {4.7}Compatibilidade Teórico-Empírica}{18}{}%
 \contentsline {section}{\numberline {5}Conclusão}{19}{}%
