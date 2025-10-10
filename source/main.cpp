@@ -55,8 +55,8 @@ void print_diff(const std::chrono::time_point<std::chrono::steady_clock> &start,
 /// The running options
 struct RunningOptions {
   constexpr static size_t min_sample_sz{256};     //!< Minimum sample size.
-  constexpr static size_t max_sample_sz{262144}; //!< Maximum sample size.
-  constexpr static int n_samples{29}; //!< The number of samples to collect.
+  constexpr static size_t max_sample_sz{100000}; //!< Maximum sample size.
+  constexpr static int n_samples{33}; //!< The number of samples to collect.
   constexpr static short n_runs{5};   //!< How many runs per average.
   /// Returns the sample size step, based on the `[min,max]` sample sizes and #
   /// of samples.
@@ -215,7 +215,9 @@ class DataSet{
 
 
 
+
 using SortAlgorithmPtr = void (*)(unsigned long*, unsigned long*, Compare); //ponteiro para funções
+
 class SortingCollection{
 public:
   SortingCollection(const std::vector<std::string>& algorithms_to_test){
@@ -278,8 +280,8 @@ int main(int argc, char *argv[]) {
 
     //cenários de teste
     DataSet<value_type> teste({
-        //no_desc,  
-        //no_asc, 
+        no_desc,  
+        no_asc, 
         all_random,
         sorted_25,
         sorted_50,
@@ -288,19 +290,19 @@ int main(int argc, char *argv[]) {
 
     //algoritmos de ordenação para testar
     SortingCollection collection_algorithm({
-        //"radix",
+        "radix",
         //"insertion",
         //"selection",
         //"bubble",
         "shell",
-        //"merge"
-        //"quick"
+        "merge",
+        "quick"
         
     });
 
 
     while(!teste.has_ended()){
-      std::string filename = "output"+teste.get_current_scenario_name()+".dat";//muda o nome do arquivo a cada cenario de teste
+      std::string filename = "output_"+teste.get_current_scenario_name()+".dat";//muda o nome do arquivo a cada cenario de teste
       std::ofstream out_file(filename);
 
       if(!out_file.is_open()){
@@ -339,7 +341,7 @@ int main(int argc, char *argv[]) {
 
             std::chrono::duration<double, std::milli> duration = end - start;
 
-            time += time + (duration-time)/(run+1.0); //media incremental 
+            time += (duration-time)/(run+1.0); //media incremental 
           }
           out_file << std::setw(formatting.field_width) << std::fixed << std::setprecision(formatting.precision) <<time.count(); //fixa o valor do tempo com 3 casas deciamais
         }

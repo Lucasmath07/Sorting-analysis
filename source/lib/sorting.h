@@ -242,17 +242,33 @@ void quick(DataType *first, DataType *last, Compare comp){
     }
     
     //print(first, last);
-    DataType pivot_value = *first;
+    auto middle = first + (std::distance(first,last)/2);
+    auto last_valid = std::prev(last);
+
+    //comparações para encontrar a mediano entre os três valores
+    if(comp(*middle, *first)){
+      std::iter_swap(first, middle);
+    }
+    
+    if(comp(*last_valid, *first)){
+      std::iter_swap(first, last_valid);
+    }
+   
+    if(comp(*last_valid, *middle)){
+        std::iter_swap(middle, last_valid);
+    }
+    //o pivot é a mediana entre os três valores
+    DataType pivot = *middle;
     
     auto i = first;
     auto j = std::prev(last);
     while (i <= j) {
         
-        while(comp(*i, pivot_value)){//vai movendo i para a direita enquanto os elementos forem menores que o pivo
+        while(comp(*i, pivot)){//vai movendo i para a direita enquanto os elementos forem menores que o pivo
             i++;
         }
         
-        while(comp(pivot_value, *j)){//move j para a esquerda enquanto os elementos forem maiores que o pivo
+        while(comp(pivot, *j)){//move j para a esquerda enquanto os elementos forem maiores que o pivo
             j--;
         }
         
