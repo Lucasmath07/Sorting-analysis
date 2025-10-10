@@ -11,8 +11,6 @@ set key top left
 print "Gerando graficos para o cenario all_random"
 
 data_file = "output_all_random.dat"
-
-#Gráfico dos algoritmos quadráticos
 set output 'all_random_quadraticos.png'
 set title "Desempenho O(n^2) - Dados Aleatorios"
 plot data_file using 1:2 with linespoints title "Insertion Sort", \
@@ -24,7 +22,6 @@ print "Gerando graficos para o cenario no_asc"
 
 data_file = "output_all_random.dat"
 
-#Gráfico dos algoritmos quadráticos
 set output 'no_asc_quadraticos.png'
 set title "Desempenho O(n^2) - Dados Aleatorios"
 plot data_file using 1:2 with linespoints title "Insertion Sort", \
@@ -36,7 +33,6 @@ print "Gerando graficos para o cenario no_desc"
 
 data_file = "output_no_descending.dat"
 
-#Gráfico dos algoritmos quadráticos
 set output 'no_desc_quadraticos.png'
 set title "Desempenho O(n^2) - Dados Aleatorios"
 plot data_file using 1:2 with linespoints title "Insertion Sort", \
@@ -49,15 +45,7 @@ print "Gerando graficos para o cenario sorted_25%"
 
 data_file = "output_sorted_25%.dat"
 
-#Gráfico dos algoritmos quadráticos
 set output 'sorted_25_quadraticos.png'
-set title "Desempenho O(n^2) - Dados Aleatorios"
-plot data_file using 1:2 with linespoints title "Insertion Sort", \
-     ""        using 1:3 with linespoints title "Selection Sort", \
-     ""        using 1:4 with linespoints title "Bubble Sort"
-
-#Gráfico dos algoritmos quadráticos
-set output 'no_desc_quadraticos.png'
 set title "Desempenho O(n^2) - Dados Aleatorios"
 plot data_file using 1:2 with linespoints title "Insertion Sort", \
      ""        using 1:3 with linespoints title "Selection Sort", \
@@ -70,7 +58,7 @@ print "Gerando graficos para o cenario sorted_50%"
 data_file = "output_sorted_50%.dat"
 
 #Gráfico dos algoritmos quadráticos
-set output 'sorted_75_quadraticos.png'
+set output 'sorted_50_quadraticos.png'
 set title "Desempenho O(n^2) - Dados Aleatorios"
 plot data_file using 1:2 with linespoints title "Insertion Sort", \
      ""        using 1:3 with linespoints title "Selection Sort", \
