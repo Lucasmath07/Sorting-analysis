@@ -39,7 +39,7 @@ using std::function;
 /// The running options
 struct RunningOptions {
   constexpr static size_t min_sample_sz{256};     //!< Minimum sample size.
-  constexpr static size_t max_sample_sz{16384}; //!< Maximum sample size.
+  constexpr static size_t max_sample_sz{1048576}; //!< Maximum sample size.
   constexpr static int n_samples{33}; //!< The number of samples to collect.
   constexpr static short n_runs{5};   //!< How many runs per average.
   /// Returns the sample size step, based on the `[min,max]` sample sizes and #
@@ -56,23 +56,23 @@ int main(int argc, char *argv[]) {
 
     //cenários de teste
     DataSet<value_type> teste({
-        no_desc,  
-        no_asc, 
-        all_random,
-        sorted_25,
-        sorted_50,
-        sorted_75
+        no_desc
+        //no_asc, 
+        //all_random,
+        //sorted_25,
+        //sorted_50,
+        //sorted_75
     }, run_options.max_sample_sz);
 
     //algoritmos de ordenação para testar
     SortingCollection collection_algorithm({
-        //"radix",
-        "insertion",
-        "selection",
-        "bubble",
-        //"shell",
-        //"merge",
-        //"quick"
+        "radix",
+        //"insertion",
+        //"selection",
+        //"bubble",
+        "shell",
+        "merge",
+        "quick"
         
     });
 

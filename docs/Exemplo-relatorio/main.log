@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.10.11)  11 OCT 2025 11:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.10.11)  11 OCT 2025 13:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -251,7 +251,8 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count285
 \l__pdf_internal_box=\box56
 )
-No file main.aux.
+(./main.aux (./comand.aux) (./0.pretext.aux) (./1.introducao.aux)
+(./2.metodo.aux) (./3.resultados.aux) (./4.discussao.aux) (./5.conclusao.aux))
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 19.
@@ -268,6 +269,7 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 19.
 LaTeX Font Info:    ... okay on input line 19.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 19.
 LaTeX Font Info:    ... okay on input line 19.
+
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -391,205 +393,106 @@ Overfull \hbox (68.0112pt too wide) in paragraph at lines 38--39
 \openout2 = `3.resultados.aux'.
 
  (./3.resultados.tex
+<Figuras/quadraticos_no_desc.png, id=28, 1027.84pt x 770.88pt>
+File: Figuras/quadraticos_no_desc.png Graphic file (type png)
+<use Figuras/quadraticos_no_desc.png>
+Package pdftex.def Info: Figuras/quadraticos_no_desc.png  used on input line 8.
 
-LaTeX Warning: File `Figuras/graf_ordenado_quadraticos.png' not found on input 
-line 8.
-
-
-! Package pdftex.def Error: File `Figuras/graf_ordenado_quadraticos.png' not fo
-und: using draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.8 ...dth]{Figuras/graf_ordenado_quadraticos.png}
-                                                  
-? n
-Type <return> to proceed, S to scroll future error messages,
-R to run without stopping, Q to run quietly,
-I to insert something, E to edit your file,
-1 or ... or 9 to ignore the next 1 to 9 tokens of input,
-H for help, X to quit.
-? s
-OK, entering \scrollmode...
-<Figuras/output_no_desc_loglineares.png, id=28, 1027.84pt x 770.88pt>
+(pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
+<Figuras/output_no_desc_loglineares.png, id=29, 1027.84pt x 770.88pt>
 File: Figuras/output_no_desc_loglineares.png Graphic file (type png)
 <use Figuras/output_no_desc_loglineares.png>
 Package pdftex.def Info: Figuras/output_no_desc_loglineares.png  used on input 
 line 15.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
-[6
+ [6
 
 
 
-]
+ <./Figuras/quadraticos_no_desc.png>]
+<Figuras/quadraticos_no_asc.png, id=34, 1027.84pt x 770.88pt>
+File: Figuras/quadraticos_no_asc.png Graphic file (type png)
+<use Figuras/quadraticos_no_asc.png>
+Package pdftex.def Info: Figuras/quadraticos_no_asc.png  used on input line 25.
 
-LaTeX Warning: File `Figuras/graf_inverso_quadraticos.png' not found on input l
-ine 25.
-
-
-! Package pdftex.def Error: File `Figuras/graf_inverso_quadraticos.png' not fou
-nd: using draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.25 ...dth]{Figuras/graf_inverso_quadraticos.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[7 <./Figuras/output_no_desc_loglineares.png>]
-<Figuras/output_no_asc_loglineares.png, id=36, 1027.84pt x 770.88pt>
+(pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
+ [7 <./Figuras/output_no_desc_loglineares.png>]
+<Figuras/output_no_asc_loglineares.png, id=38, 1027.84pt x 770.88pt>
 File: Figuras/output_no_asc_loglineares.png Graphic file (type png)
 <use Figuras/output_no_asc_loglineares.png>
 Package pdftex.def Info: Figuras/output_no_asc_loglineares.png  used on input l
 ine 32.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [8]
-
-LaTeX Warning: File `Figuras/graf_aleatorio_quadraticos.png' not found on input
- line 42.
-
-
-! Package pdftex.def Error: File `Figuras/graf_aleatorio_quadraticos.png' not f
-ound: using draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.42 ...h]{Figuras/graf_aleatorio_quadraticos.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[9 <./Figuras/output_no_asc_loglineares.png>]
+<Figuras/quadraticos_all_random.png, id=39, 1027.84pt x 770.88pt>
+File: Figuras/quadraticos_all_random.png Graphic file (type png)
+<use Figuras/quadraticos_all_random.png>
+Package pdftex.def Info: Figuras/quadraticos_all_random.png  used on input line
+ 42.
+(pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
+ [8 <./Figuras/quadraticos_no_asc.png> <./Figuras/output_no_asc_loglineares.png
+>]
 <Figuras/output_all_random_loglineares.png, id=43, 1027.84pt x 770.88pt>
 File: Figuras/output_all_random_loglineares.png Graphic file (type png)
 <use Figuras/output_all_random_loglineares.png>
 Package pdftex.def Info: Figuras/output_all_random_loglineares.png  used on inp
 ut line 49.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [10]
+ [9 <./Figuras/quadraticos_all_random.png>]
+<Figuras/quadraticos_sorted_75.png, id=47, 1027.84pt x 770.88pt>
+File: Figuras/quadraticos_sorted_75.png Graphic file (type png)
+<use Figuras/quadraticos_sorted_75.png>
+Package pdftex.def Info: Figuras/quadraticos_sorted_75.png  used on input line 
+59.
+(pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
 
-LaTeX Warning: File `Figuras/graf_75ordenado_quadraticos.png' not found on inpu
-t line 59.
-
-
-! Package pdftex.def Error: File `Figuras/graf_75ordenado_quadraticos.png' not 
-found: using draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.59 ...]{Figuras/graf_75ordenado_quadraticos.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[11 <./Figuras/output_all_random_loglineares.png>]
-<Figuras/sorted_75_loglineares.png, id=50, 1027.84pt x 770.88pt>
+[10 <./Figuras/output_all_random_loglineares.png>]
+<Figuras/sorted_75_loglineares.png, id=51, 1027.84pt x 770.88pt>
 File: Figuras/sorted_75_loglineares.png Graphic file (type png)
 <use Figuras/sorted_75_loglineares.png>
 Package pdftex.def Info: Figuras/sorted_75_loglineares.png  used on input line 
 66.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [12]
-
-LaTeX Warning: File `Figuras/graf_50ordenado_quadraticos.png' not found on inpu
-t line 76.
-
-
-! Package pdftex.def Error: File `Figuras/graf_50ordenado_quadraticos.png' not 
-found: using draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.76 ...]{Figuras/graf_50ordenado_quadraticos.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[13 <./Figuras/sorted_75_loglineares.png>]
-<Figuras/sorted_50_loglineares.png, id=58, 1027.84pt x 770.88pt>
+<Figuras/quadraticos_sorted_50.png, id=52, 1027.84pt x 770.88pt>
+File: Figuras/quadraticos_sorted_50.png Graphic file (type png)
+<use Figuras/quadraticos_sorted_50.png>
+Package pdftex.def Info: Figuras/quadraticos_sorted_50.png  used on input line 
+76.
+(pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
+ [11 <./Figuras/quadraticos_sorted_75.png> <./Figuras/sorted_75_loglineares.png
+>]
+<Figuras/sorted_50_loglineares.png, id=56, 1027.84pt x 770.88pt>
 File: Figuras/sorted_50_loglineares.png Graphic file (type png)
 <use Figuras/sorted_50_loglineares.png>
 Package pdftex.def Info: Figuras/sorted_50_loglineares.png  used on input line 
 83.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [14]
-
-LaTeX Warning: File `Figuras/graf_25ordenado_quadraticos.png' not found on inpu
-t line 93.
-
-
-! Package pdftex.def Error: File `Figuras/graf_25ordenado_quadraticos.png' not 
-found: using draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.93 ...]{Figuras/graf_25ordenado_quadraticos.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[15 <./Figuras/sorted_50_loglineares.png>]
+ [12 <./Figuras/quadraticos_sorted_50.png>]
+<Figuras/quadraticos_sorted_25.png, id=61, 1027.84pt x 770.88pt>
+File: Figuras/quadraticos_sorted_25.png Graphic file (type png)
+<use Figuras/quadraticos_sorted_25.png>
+Package pdftex.def Info: Figuras/quadraticos_sorted_25.png  used on input line 
+93.
+(pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
+ [13 <./Figuras/sorted_50_loglineares.png>]
 <Figuras/sorted_25_loglineares.png, id=65, 1027.84pt x 770.88pt>
 File: Figuras/sorted_25_loglineares.png Graphic file (type png)
 <use Figuras/sorted_25_loglineares.png>
 Package pdftex.def Info: Figuras/sorted_25_loglineares.png  used on input line 
 100.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
-) [16] [17 <./Figuras/sorted_25_loglineares.png>]
+) [14 <./Figuras/quadraticos_sorted_25.png> <./Figuras/sorted_25_loglineares.pn
+g>]
 \openout2 = `4.discussao.aux'.
 
- (./4.discussao.tex
 
-LaTeX Warning: Reference `fig:ale_log' on page 18 undefined on input line 12.
-
-
-LaTeX Warning: Reference `fig:75_log' on page 18 undefined on input line 12.
-
-
-LaTeX Warning: Reference `fig:50_log' on page 18 undefined on input line 12.
-
-
-LaTeX Warning: Reference `fig:25_log' on page 18 undefined on input line 12.
-
-
-LaTeX Warning: Reference `fig:inv_log' on page 18 undefined on input line 16.
-
-
-LaTeX Warning: Reference `fig:ale_log' on page 18 undefined on input line 26.
-
-
-LaTeX Warning: Reference `fig:75_log' on page 18 undefined on input line 26.
-
-
-LaTeX Warning: Reference `fig:50_log' on page 18 undefined on input line 27.
-
-
-LaTeX Warning: Reference `fig:25_log' on page 18 undefined on input line 27.
-
-
-LaTeX Warning: Reference `fig:ord_log' on page 18 undefined on input line 30.
-
-[18
+(./4.discussao.tex [15
 
 
 
-]) [19]
+]) [16]
 \openout2 = `5.conclusao.aux'.
 
- (./5.conclusao.tex) [20
+ (./5.conclusao.tex) [17
 
 
 
@@ -597,7 +500,7 @@ LaTeX Warning: Reference `fig:ord_log' on page 18 undefined on input line 30.
 
 LaTeX Warning: Empty `thebibliography' environment on input line 8.
 
-) [21
+) [18
 
 
 ] (./main.aux (./comand.aux) (./0.pretext.aux) (./1.introducao.aux)
@@ -606,32 +509,25 @@ LaTeX Warning: Empty `thebibliography' environment on input line 8.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 5510 strings out of 474222
- 94069 string characters out of 5748732
+ 5402 strings out of 474222
+ 87451 string characters out of 5748732
  1933975 words of memory out of 5000000
- 27661 multiletter control sequences out of 15000+600000
+ 27531 multiletter control sequences out of 15000+600000
  565090 words of font info for 62 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,10n,65p,790b,262s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,10n,65p,790b,250s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texmf/fonts/type1/pu
 blic/cm-super/sfrm1200.pfb>
-Output written on main.pdf (22 pages, 784230 bytes).
+Output written on main.pdf (19 pages, 1044597 bytes).
 PDF statistics:
- 113 PDF objects out of 1000 (max. 8388607)
- 69 compressed objects within 1 object stream
+ 110 PDF objects out of 1000 (max. 8388607)
+ 63 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 36 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 66 words of extra memory for PDF output out of 10000 (max. 10000000)
 
