@@ -45,17 +45,15 @@ template <typename FwrdIt> std::string to_string(FwrdIt first, FwrdIt last) {
 
 //{{{ RADIX SORT
 /*!
- * This function implements the Radix Sorting Algorithm based on the **less
- * significant digit** (LSD).
+ * @brief Essa função implementa o algoritmo de ordenação Radix baseado no dígito
+ * menos significativo (LSD).
  *
- * @note There is no need for a comparison function to be passed as argument.
+ * @note Não há necessidade de passar uma função de comparação.
  *
- * @param first Pointer/iterator to the beginning of the range we wish to sort.
- * @param last Pointer/iterator to the location just past the last valid value
- * of the range we wish to sort.
- * @tparam FwrdIt A forward iterator to the range we need to sort.
- * @tparam Comparator A Comparator type function tha returns true if first
- * argument is less than the second argument.
+ * @param first ponteiro para o inicio do range que vamos ordenar.
+ * @param last Ponteiro para o primeiro elemento após o ultimo elemento do range que queremos ordenaar.
+ * @tparam Comparator Uma função do tipo Comparator que retorna um valor verdadeiro 
+ * se o primeiro argumento for menor que o segundo e falso caso contrário.
  */
 template <typename DataType, typename Comparator>
 void radix(DataType *first, DataType *last, Comparator /*unused*/){
@@ -64,7 +62,6 @@ void radix(DataType *first, DataType *last, Comparator /*unused*/){
     if(n<2){
         return;
     }
-
     auto biggest = *std::max_element(first, last);
 
     //std::vector<int> guarda[10]{};
@@ -93,12 +90,22 @@ void radix(DataType *first, DataType *last, Comparator /*unused*/){
 //}}} RADIX SORT
 
 //{{{ INSERTION SORT
-/// Implementation of the Insertion Sort algorithm.
+
+/*!
+ * @brief Essa função implementa o algoritmo de ordenação Insertion que constroi um vetor ordenado
+ * um elemento por vez percorrendo a lista inserindo cada elemento em sua posição correta dentro da parte
+ * já ordenada.
+ *
+ * @param first ponteiro para o inicio do range que vamos ordenar.
+ * @param last Ponteiro para o primeiro elemento após o ultimo elemento do range que queremos ordenaar.
+ * @param Cmp Uma função que retorna um valor verdadeiro 
+ * se o primeiro argumento for menor que o segundo e falso caso contrário.
+ */
 template <typename DataType, typename Compare>
 void insertion(DataType *first, DataType *last, Compare cmp) {
   auto* fast{first};
   while(fast != last){
-   auto* runner =(fast);
+   auto* runner = fast;
 
     while(runner > first && cmp(*runner, *std::prev(runner))){
   
@@ -113,12 +120,22 @@ void insertion(DataType *first, DataType *last, Compare cmp) {
 //}}} INSERTION SORT
 
 //{{{ SELECTION SORT
+/*!
+ * @brief Essa função implementa o algoritmo de ordenação Selection que pecorre o vetor repetidamente
+ * até encontrar o menor elemento que ainda não foi ordenado e coloca ele na posição correta dentro da parte 
+ * ordenada do vetor.
+ *
+ * @param first ponteiro para o inicio do range que vamos ordenar.
+ * @param last Ponteiro para o primeiro elemento após o ultimo elemento do range que queremos ordenaar.
+ * @param Cmp Uma função que retorna um valor verdadeiro 
+ * se o primeiro argumento for menor que o segundo e falso caso contrário.
+ */
 template <typename DataType, typename Compare>
 void selection(DataType *first, DataType *last, Compare cmp) {
     while(first != last){
       auto smallest{first};
       auto it = first;
-      while(it != last){
+      while(it != last){ //encontra o menor elemento
           if(cmp(*it,*smallest)){
               smallest = it;
           }
@@ -131,6 +148,15 @@ void selection(DataType *first, DataType *last, Compare cmp) {
 //}}} SELECTION SORT
 
 //{{{ BUBBLE SORT
+/*!
+ * @brief Essa função implementa o algoritmo de ordenação Bubble que percorre o vetor múltiplas vezes 
+ * comparando os elementos e trocando de lugar se estiverem na ordem errada, isso faz com que os maiores
+ * elementos "borbulhem" para o final do vetor.
+ * @param first ponteiro para o inicio do range que vamos ordenar.
+ * @param last Ponteiro para o primeiro elemento após o ultimo elemento do range que queremos ordenaar.
+ * @param Cmp Uma função que retorna um valor verdadeiro 
+ * se o primeiro argumento for menor que o segundo e falso caso contrário.
+ */
 template <typename DataType, typename Compare>
 void bubble(DataType *first, DataType *last, Compare cmp) {
    if(first == last){
@@ -151,6 +177,15 @@ void bubble(DataType *first, DataType *last, Compare cmp) {
 //}}} BUBBLE SORT
 
 //{{{ SHELL SORT
+/*!
+ * @brief Essa função implementa o algoritmo de ordenação Shell que funciona de forma semelhante ao 
+ * ao algoritmo Insertion, primeiro ele ordena elementos que estão distantes usando um gap,
+ * então reduz o gap até 1, fazendo que o algoritmo se comporte, nesta etapa, como o Insertion.
+ * @param first ponteiro para o inicio do range que vamos ordenar.
+ * @param last Ponteiro para o primeiro elemento após o ultimo elemento do range que queremos ordenaar.
+ * @param Cmp Uma função que retorna um valor verdadeiro 
+ * se o primeiro argumento for menor que o segundo e falso caso contrário.
+ */
 template <typename DataType, typename Compare>
 void shell(DataType *first, DataType *last, Compare cmp) {
     
@@ -178,8 +213,25 @@ void shell(DataType *first, DataType *last, Compare cmp) {
 //}}} SHELL SORT
 
 //{{{ MERGE SORT
+/*!
+ * @brief Essa função implementa o algoritmo de ordenação Merge que utiliza a estratégia de
+ * dividir para conquistar, ele vai quebrando recursivamente o vetor pela metade até que restem
+ * apenas elementos únicos e, em seguida, os combina (merge) em sub-vetores ordenados cada vez maiores
+ * até que todo o vetor esteja na ordem correta.
+ * @param first ponteiro para o inicio do range que vamos ordenar.
+ * @param last Ponteiro para o primeiro elemento após o ultimo elemento do range que queremos ordenaar.
+ * @param Cmp Uma função que retorna um valor verdadeiro 
+ * se o primeiro argumento for menor que o segundo e falso caso contrário.
+ */
 template <typename DataType, typename Compare>
-void merge_helper(DataType* first, DataType* middle, DataType* last, Compare cmp){
+void merge(DataType *first, DataType *last, Compare cmp) {
+  if (std::distance(first, last) < 2) { //se tem menos de 2 já está ordenado
+        return;
+    }
+  auto middle = first + (last - first) / 2;
+  //divide em dois
+  merge(first,middle,cmp);
+  merge (middle,last,cmp);
   
   long n_left = middle - first;
   long n_right = last - middle;
@@ -188,9 +240,6 @@ void merge_helper(DataType* first, DataType* middle, DataType* last, Compare cmp
   std::vector<value_type> vec_r(middle, last);
   
   //copia a primeira metade para left e a segunda metade para right
- 
-
-  
   long left_index = 0;  
   long right_index = 0;
 
@@ -216,25 +265,23 @@ void merge_helper(DataType* first, DataType* middle, DataType* last, Compare cmp
     right_index++;
     first++;
   }
-  
-}
-template <typename DataType, typename Compare>
-void merge(DataType *first, DataType *last, Compare cmp) {
-  if (std::distance(first, last) < 2) { //se tem menos de 2 já está ordenado
-        return;
-    }
-    auto middle = first + (last - first) / 2;
-    //divide em dois
-    merge(first,middle,cmp);
-    merge (middle,last,cmp);
-    merge_helper(first, middle, last, cmp);
 }
 
 //}}} MERGE SORT
 
 //{{{ QUICK SORT
 /// Quick sort implementation.
-
+/*!
+ * @brief Essa função implementa o algoritmo de ordenação Quick que utiliza a estratégia
+ * da divisão e conquista, assim como o Merge, mas seleciona um elemento como "pivô" e 
+ * particiona os outros elementos em dois sub-grupos (menores e maiores que o pivô), dessa forma,
+ * no fim do rearranjo o pivô estará na sua posição correta dentro do vetor, em seguida
+ * esses dois grupos são ordenados de forma recursiva.
+ * @param first ponteiro para o inicio do range que vamos ordenar.
+ * @param last Ponteiro para o primeiro elemento após o ultimo elemento do range que queremos ordenaar.
+ * @param Cmp Uma função que retorna um valor verdadeiro 
+ * se o primeiro argumento for menor que o segundo e falso caso contrário.
+ */
 template <typename DataType, typename Compare>
 void quick(DataType *first, DataType *last, Compare comp){
   if(std::distance(first,last) < 2){
@@ -245,7 +292,7 @@ void quick(DataType *first, DataType *last, Compare comp){
     auto middle = first + (std::distance(first,last)/2);
     auto last_valid = std::prev(last);
 
-    //comparações para encontrar a mediano entre os três valores
+    //comparações para encontrar a mediana entre os três valores
     if(comp(*middle, *first)){
       std::iter_swap(first, middle);
     }
