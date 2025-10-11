@@ -62,7 +62,7 @@ class DataSet{
      * @param current_size O tamanho do conjunto de dados a ser gerado.
      * @param percent_to_unsort A porcentagem (0.0 a 1.0) de elementos a serem desordenados.
      *
-     * Cria um vetor ordenado e, em seguida, desordena uma porcentagem de seus
+     * Cria um vetor ordenado e, em seguida, desordena uma porcentagem dos
      * elementos trocando pares de posições escolhidas aleatoriamente.
      */
     void generate_sorted_data(size_t current_size, double percent_to_unsort){ //metodo para gerar os arrays parcialmente ordenados seguindo relatorio
