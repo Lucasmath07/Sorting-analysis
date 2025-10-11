@@ -117,7 +117,7 @@ int main(int argc, char *argv[]) {
 
             std::chrono::duration<double, std::milli> duration = end - start;
 
-            time += (duration-time)/(run+1.0); //media incremental 
+            time += (duration-time)/(run+1.0); //media progressiva
           }
           out_file << std::setw(formatting.field_width) << std::fixed << std::setprecision(formatting.precision) <<time.count(); //fixa o valor do tempo com 3 casas deciamais
         }
