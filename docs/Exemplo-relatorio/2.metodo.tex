@@ -1,32 +1,43 @@
 \section{Método}
 
 \subsection{Materiais}
-
 \begin{itemize}
-    \item \textbf{Computador}: xxxxx
-    \item \textbf{Sistema Operacional}: Linux
-    \item \textbf{Compilador}: g++
-    \item \textbf{Linguagem}: C++ com bibliotecas padrão
-    \item \textbf{Ferramentas}: Git, CMake, Gnuplot para geração de gráficos
+    \item \textbf{Equipamento:} Notebook Dell Inspiron 15 3520.
+    \item \textbf{Processador:} 12th Gen Intel(R) Core(TM) i5-1235U.
+    \item \textbf{Memória RAM:} 8 GB DDR4  3200 MT/s.
+    \item \textbf{Armazenamento:} SSD NVMe de 512 GB.
+    \item \textbf{Sistema Operacional}: Ubuntu 24.04.3 LTS (executado via WSL 2 em Windows 11 versão 24h2).
+    \item \textbf{Compilador}:g++ 13.3.0.
+    \item \textbf{Linguagem}: C++ (padrão C++17).
+    \item \textbf{Ferramentas}: Git versão 2.43.0, Cmake versão 3.28.3, gnuplot 6.0 para geração de gráficos.
 \end{itemize}
 
 \subsection{Metodologia}
 
-O experimento foi conduzido seguindo a metodologia de análise empírica, onde cada 
-algoritmo foi executado múltiplas vezes para diferentes tamanhos de entrada, calculando-se 
-a média do tempo de execução.
+Para avaliação de desempenho dos algoritmos de ordenação, adotou-se a metodologia de análise empírica. Os algoritmos foram divididos em dois grupos de acordo com a complexidade de tempo esperada. Cada algoritmo foi executado com direntes tamanhos de amostras, calculando-se 
+a média do tempo de execução para cada tamanho.
 
-Foram implementados sete algoritmos de ordenação, todos seguindo a mesma interface para 
-permitir comparação direta. Os testes foram realizados em seis cenários distintos, 
+Foram implementados sete algoritmos de ordenação, todos seguindo a mesmo padrão de assinatura para 
+permitir comparação direta com as mesmas amostras para diferentes algoritmos. Os testes foram realizados em seis cenários distintos, 
 simulando situações reais de aplicação.
+
+Todos os testes foram realizados sob as mesmas condições de software e hardware, com o notebook ligado na tomado no modo desempenho máximo e com nenhum outro programa aberto além do Visual Studio Code, evitando interferência de processos externos.
+
+
+\subsubsection{Tamanho das amostras}
+Cada algoritmo foi executado em amostras de 33 tamanhos distintos. O tamanho mínimo de amostra foi 256 elementos e o tamanho máximo foi $2^{20}$ (1048576) para a análise dos algoritmos Radix, Shell, Merge e Quick, já para os algoritmos Bubble, Insertion e Selection o tamanho máximo da amostra foi $2^{14}$ (16384). O incremento constante no tamanho das amostras foi obtido através da divisão da diferença entre o tamanho máximo e o tamanho mínino do número de elementos pelo número de amostras. A cada incremento no tamanho da amostra foram acrescidos 488 elementos para o grupo de algoritmos quadráticos (Bubble, Insertion, Selection) e 31767 elementos para o grupo de algoritmos mais eficientes (Radix, Shell, Quick e Merge).
+
+\subsubsection{Precisão dos dados}
+A fim de obter uma melhor precisão nas medidas de tempo, para cada tamanho de amostra foram realizadas 5 execuções para cada algoritmo e calculou-se a média progressiva dos tempos obtidos a cada execução. Os tempos de execução foram calculados em milisegundos e com precisão de 3 casas decimais.
 
 
 
 \subsection{Medições}
+Com o objetivo de analisar o comportamento dos algoritmos em situações reais e descobrir quais algoritmos são mais eficientes em determinadas situações, foram gerados seis cenários distintos. Os cenários foram: vetor ordenado não decrescente, vetor ordenado não crescente, vetor com todos os elementos desordenados aletoriamente, vetor 25\% ordenado, vetor 50\% ordenado e vetor 75\% ordenado. Os vetores ordenados parcialmente foram obtidos de forma não contígua. 
 
-Para cada combinação de algoritmo, cenário e tamanho de amostra, foram realizadas 5 execuções, 
-calculando-se a média aritmética dos tempos.
+As medições de tempo foram realizadas utilizando a função \verb|std::chrono::steady_clock::now()| que permite capturar o exato tempo atual. Foi obtido o tempo imediatamente anterior a execução do algoritmo de ordenação e foi obtido o tempo imediatamente após a execução o algoritmo, o tempo de execução do algoritmo é o tempo final menos o tempo inicial. Para cada algoritmo e para cada tamanho de amostra, foram executadas cinco repetições consecutivas, e o tempo final considerado correspondeu à média.
 
+Os resultados obtidos foram armazenados em arquivos .dat e posteriormente processados pelo software \texttt{gnuplot} para a geração dos gráficos apresentados na Seção~3.
 \begin{table}[H]
 \centering
 \caption{Algoritmos de ordenação implementados e suas complexidades teóricas}
@@ -46,3 +57,4 @@ Radix Sort & O(nk) & Linear por dígitos \\
 \end{tabular}\\
 \autoria
 \end{table}
+
