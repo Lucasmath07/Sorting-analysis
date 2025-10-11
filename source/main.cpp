@@ -77,7 +77,7 @@ int main(int argc, char *argv[]) {
     });
 
 
-    while(!teste.has_ended()){
+    while(!teste.has_ended()){ //percorre o vetor de Scenarios
       std::string filename = "output_"+teste.get_current_scenario_name()+".dat";//muda o nome do arquivo a cada cenario de teste
       std::ofstream out_file(filename);
 
@@ -95,7 +95,7 @@ int main(int argc, char *argv[]) {
 
       unsigned long step = run_options.sample_step();
 
-      for(size_t i = 0; i < run_options.n_samples;i++){
+      for(size_t i = 0; i < run_options.n_samples;i++){ //vai incrementando o tamanho das amostras
         
         //teste.restore_data(size);
         unsigned long current_size = run_options.min_sample_sz + i*step; //atualiza o tamanho atual
@@ -103,7 +103,7 @@ int main(int argc, char *argv[]) {
 
         out_file <<  std::setw(formatting.field_width) << current_size;
 
-        for(size_t alg = 0; alg < collection_algorithm.get_algorithm_collection_size();alg++){
+        for(size_t alg = 0; alg < collection_algorithm.get_algorithm_collection_size();alg++){ //percorre cada algoritmo
           SortAlgorithmPtr algorithm_test = collection_algorithm.get_algorithm(alg); //ponteiro para função recebe o valor(tipo função) do algoritmo atual
           
           std::chrono::duration<double> time(0.0);
