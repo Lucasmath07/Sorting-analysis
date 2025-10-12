@@ -18,10 +18,10 @@ set title "Desempenho O(n log n) - Dados Aleatorios"
 
 set logscale y
 
-plot data_file using 1:2 with linespoints title "Radix Sort", \
-     ""        using 1:3 with linespoints title "Shell Sort", \
-     ""        using 1:4 with linespoints title "Merge Sort", \
-     ""        using 1:5 with linespoints title "Quick Sort"
+plot data_file using 1:($2*1000) with linespoints title "Radix Sort", \
+     ""        using 1:($3*1000) with linespoints title "Shell Sort", \
+     ""        using 1:($4*1000) with linespoints title "Merge Sort", \
+     ""        using 1:($5*1000) with linespoints title "Quick Sort"
 
 #Gráficos para o cenário no_asc
 print "Gerando graficos para o cenario no_asc"
@@ -34,10 +34,10 @@ set title "Desempenho O(n log n) - Dados não crescentes"
 
 set logscale y
 
-plot data_file using 1:2 with linespoints title "Radix Sort", \
-     ""        using 1:3 with linespoints title "Shell Sort", \
-     ""        using 1:4 with linespoints title "Merge Sort", \
-     ""        using 1:5 with linespoints title "Quick Sort"
+plot data_file using 1:($2*1000) with linespoints title "Radix Sort", \
+     ""        using 1:($3*1000) with linespoints title "Shell Sort", \
+     ""        using 1:($4*1000) with linespoints title "Merge Sort", \
+     ""        using 1:($5*1000) with linespoints title "Quick Sort"
 
 #Gráficos para o cenário no_desc
 print "Gerando graficos para o cenario no_desc"
@@ -50,11 +50,10 @@ set title "Desempenho O(n log n) - Dados não decrescentes"
 
 set logscale y
 
-plot data_file using 1:2 with linespoints title "Radix Sort", \
-     ""        using 1:3 with linespoints title "Shell Sort", \
-     ""        using 1:4 with linespoints title "Merge Sort", \
-     ""        using 1:5 with linespoints title "Quick Sort"
-
+plot data_file using 1:($2*1000) with linespoints title "Radix Sort", \
+     ""        using 1:($3*1000) with linespoints title "Shell Sort", \
+     ""        using 1:($4*1000) with linespoints title "Merge Sort", \
+     ""        using 1:($5*1000) with linespoints title "Quick Sort"
 
 #Gráficos para o cenário sorted_25
 print "Gerando graficos para o cenario sorted_25"
@@ -67,10 +66,10 @@ set title "Desempenho O(n log n) - Dados 25% ordenados"
 
 set logscale y
 
-plot data_file using 1:2 with linespoints title "Radix Sort", \
-     ""        using 1:3 with linespoints title "Shell Sort", \
-     ""        using 1:4 with linespoints title "Merge Sort", \
-     ""        using 1:5 with linespoints title "Quick Sort"
+plot data_file using 1:($2*1000) with linespoints title "Radix Sort", \
+     ""        using 1:($3*1000) with linespoints title "Shell Sort", \
+     ""        using 1:($4*1000) with linespoints title "Merge Sort", \
+     ""        using 1:($5*1000) with linespoints title "Quick Sort"
 
 #Gráficos para o cenário sorted_50
 print "Gerando graficos para o cenario sorted_50"
@@ -83,10 +82,10 @@ set title "Desempenho O(n log n) - Dados 50% ordenados"
 
 set logscale y
 
-plot data_file using 1:2 with linespoints title "Radix Sort", \
-     ""        using 1:3 with linespoints title "Shell Sort", \
-     ""        using 1:4 with linespoints title "Merge Sort", \
-     ""        using 1:5 with linespoints title "Quick Sort"
+plot data_file using 1:($2*1000) with linespoints title "Radix Sort", \
+     ""        using 1:($3*1000) with linespoints title "Shell Sort", \
+     ""        using 1:($4*1000) with linespoints title "Merge Sort", \
+     ""        using 1:($5*1000) with linespoints title "Quick Sort"
 
 #Gráficos para o cenário sorted_75
 print "Gerando graficos para o cenario sorted_75"
@@ -99,10 +98,10 @@ set title "Desempenho O(n log n) - Dados 75% ordenados"
 
 set logscale y
 
-plot data_file using 1:2 with linespoints title "Radix Sort", \
-     ""        using 1:3 with linespoints title "Shell Sort", \
-     ""        using 1:4 with linespoints title "Merge Sort", \
-     ""        using 1:5 with linespoints title "Quick Sort"
+plot data_file using 1:($2*1000) with linespoints title "Radix Sort", \
+     ""        using 1:($3*1000) with linespoints title "Shell Sort", \
+     ""        using 1:($4*1000) with linespoints title "Merge Sort", \
+     ""        using 1:($5*1000) with linespoints title "Quick Sort"
 
 
 print "Script finalizado!"

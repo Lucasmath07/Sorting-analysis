@@ -1,9 +1,34 @@
 \section{Discussão}
 
 \subsection{Análise Geral dos Resultados}
-blablabla
+A análise empírica dos sete algoritmos de ordenação mostrou uma grande diferença de desempenho entre os algoritmos de complexidade quadrática (O(n²)) e os log-lineares (O(n log n). Conforme os gráficos apresentados, os algoritmos Insertion, Selection e Bubble se tornarm extremamente ineficientes para amostras maiores, com seus tempos de execução crescendo de forma quadrática. Por outro lado, os algoritmos Quick, Merge, Shell e Radix mantiveram um desempenho muito mais eficiente durante os testes, sendo capazes de ordenar amostras com até 1 milhão de elementos em algumas centenas de milissegundos.
+
 \subsection{Recomendações por Cenário}
-blablabla
+\subsubsection{Dados ordenados (não decrescentes)}
+O Insertion foi o algoritmo que obteve o melhor desempenho no cenário com os ordenados de forma não decrescente. Isso ocorreu devido à implementação do Insertion, que, para ativar o mecanismo de troca, faz uso da condição de que o elemento anterior precisa ser maior que o elemento atual. Como o vetor já está ordenado em ordem não decrescente, essa condição nunca é respeitada. Logo, o laço que efetua as trocas nunca é ativado e a complexidade de tempo permanece linear O(n).
+
+\subsubsection{Dados inversos (não crescentes)}
+No cenário em que os dados estavam ordenados inversamente (não crescente) o algoritmo Radix obteve o melhor desempenho. Isso se deve à característica fundamental do Radix que ao invés de comparar o valor de cada elemento, analisa cada dígito do elemento e ordena o vetor com base nessas verificações. É por isso que a complexidade do Radix é sempre O(nk) para todos os casos, onde n é o número de elementos e k é o número de dígitos do maior elemento.
+
+\subsubsection{Dados aleatórios}
+O Radix foi novamente o algoritmo mais rápido no cenário com dados gerados aleatoriamente, apresentando tempos de execução consideravelmente inferiores aos algoritmos baseados em comparação.
+
+Entre os algoritmos baseados em comparação, o Quick demonstrou desempenho notavelmente eficiente, superando o Merge e o Shell na maioria das amostras. Essa eficiência pode ser atribuída à estratégia de pivô pela mediana de três elementos, que evita partições desbalanceadas e mantém o comportamento próximo do melhor caso O(nlogn).
+
+\subsubsection{Dados 75\% ordenados}
+No cenário com 75\% dos dados ordenados observou-se uma redução no tempo de execução do Insertion em relação ao cenário com dados totalmente aleatórios para o tamanho máximo de amostra específico para os algoritmos quadráticos. Isso ocorre por causa da redução no número de trocas necessárias para ordenar o vetor. 
+O Insertion foi o algoritmo mais rápido entre os quadráticos no cenário de dados 75\% ordenados, seguido pelo  Selection e  pelo Bubble que demonstrou ser o mais lento nesse cenário.
+Já entre os algoritmos log-lineares o melhor desempenho foi novamente do Radix, seguido pelo Quick, Merge e Shell.
+Uma observação interessante foi a de que mesmo com tamanho de amostra muito maior que o Insertion, o Radix foi mais rápido. Algo semelhante ocorreu ao comparar o desempenho do Selection e Bubble com Merge, Shell e Quick, com os algoritmos log-lineares sendo mais rápidos mesmo com o tamanho máximo de amostra cerca de 64 vezes maior que o tamanho máximo para o Insertion, Bubble e Selection.
+
+\subsubsection{Dados 50\% ordenados}
+Quando o vetor continha metade dos elementos já ordenados, o Radix continuou sendo o mais rápido entre todos os algoritmos testados, com desempenho muito parecido com o obtido nos demais cenários.
+Entre os algoritmos de comparação, o Quick mais uma vez apresentou o melhor tempo médio, mas com o Merge muito próximo.
+
+\subsubsection{Dados 25\% ordenados}
+No cenário com apenas 25\% dos elementos ordenados, o Radix permaneceu com o menor tempo de execução absoluto, seguido pelo Quick, Merge e Shell.
+Em algumas amostras houve uma mudança na ordem de desempenho entre o Merge e o Quick, mas no geral o Quick apresentou maior velocidade para ordenar as amostras.
+Entre os algoritmos quadráticos, o Insertion teve uma queda de eficiência, pois o número de trocas aumentou à medida que a porcentagem de elementos desordenados cresceu. O Bubble e o Selection, novamente, mostraram crescimento quadrático, tornando-se inviáveis para vetores grandes.
 
 \subsection{Comparação: Radix Sort vs Algoritmos Baseados em Comparação}
 
@@ -40,13 +65,16 @@ dos dados de entrada.
 
 \subsection{Comportamentos Inesperados}
 
-O que chamou atenção foi o comportamento do Radix Sort com dados inversos, que mostrou 
-uma aproximação inesperada com outros algoritmos em certos tamanhos de amostra, 
-diferente do padrão estável esperado.
+Durante a fase inicial dos experimentos, o algoritmo Quick Sort apresentou um comportamento inesperado quando o pivô era escolhido de forma fixa, utilizando sempre o primeiro elemento do vetor.
+Nos testes com dados ordenados e inversamente ordenados, observou-se um crescimento muito grande no tempo de execução, indicando que o algoritmo estava no seu pior caso O(n²).
+Isso ocorria porque o primeiro elemento acabava sendo o menor ou maior valor, o que produzia partições muito desbalanceadas, com uma delas sempre sendo vazia.
+Após essa constatação foi decidido implementar a o pivô pela mediana de três elementos, que seleciona o pivô com base na mediana entre o primeiro, o último e o elemento central do vetor. Dessa forma, o Quick sempre apresenta o melhor caso O(n log n). Ficando sempre muito próximo do Merge em todos os cenários de teste.
 
 Também se observa que o Shell Sort se mostrou mais competitivo em dados 
 ordenados e inversos do que nos demais cenários, onde seu desempenho 
-foi mais modesto.
+foi mais modesto em relação ao Quick e o Merge. Além disso, observou-se variações no gráfico do Shell, especialmento nos cenários em que os vetores estavam parcialmente ordenados. Ao investigar possíveis causas, constatou-se que essas variações estão relacionadas a sequência de gaps, caso o tamanho do vetor não seja múltiplo dos gaps utilizados, algumas subsequências terão mais elementos que outras. Isso altera o número de iterações necessárias para ordenar cada grupo.
+
+De modo geral, os comportamentos inesperados observados no decorrer do processo de desenvolvimento das análises, serviram como oportunidade para aprimorar as implementações, principalmente o Quick Sort, cuja otimização com o uso da mediana de três resultou em ganhos de desempenho significativos.
 
 \subsection{Estimativa para Grandes Volumes}
 blablabla

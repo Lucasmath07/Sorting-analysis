@@ -14,8 +14,8 @@ using size_type = unsigned long;
  * @brief Agrupa constantes para a formatação da saída nos arquivos .dat.
  */
 struct FormattingOptions { 
-  constexpr static short field_width{10}; //!< Width of the data field.
-  constexpr static short precision{3};    //!< Digits length.
+  constexpr static short field_width{20}; //!< Width of the data field.
+  constexpr static short precision{10};    //!< Digits length.
 };
 
 /**

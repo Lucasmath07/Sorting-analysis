@@ -104,7 +104,9 @@ void radix(DataType *first, DataType *last, Comparator /*unused*/){
 template <typename DataType, typename Compare>
 void insertion(DataType *first, DataType *last, Compare cmp) {
   auto* fast{first};
+  
   while(fast != last){
+
    auto* runner = fast;
 
     while(runner > first && cmp(*runner, *std::prev(runner))){

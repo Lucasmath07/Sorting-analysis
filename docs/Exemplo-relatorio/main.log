@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.10.11)  11 OCT 2025 13:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.10.11)  12 OCT 2025 15:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -369,17 +369,17 @@ Overfull \hbox (2.61104pt too wide) in paragraph at lines 41--46
 \tf@toc=\write3
 \openout3 = `main.toc'.
 
-) [2]
+ [2]) [3]
 \openout2 = `1.introducao.aux'.
 
- (./1.introducao.tex) [3
+ (./1.introducao.tex) [4
 
 
 
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 \openout2 = `2.metodo.aux'.
 
- (./2.metodo.tex [4
+ (./2.metodo.tex [5
 
 
 
@@ -389,110 +389,109 @@ Overfull \hbox (68.0112pt too wide) in paragraph at lines 38--39
  fun^^Xc~ao [][]\OT1/cmtt/m/n/12 std::chrono::steady_clock::now()
  []
 
-) [5]
+) [6]
 \openout2 = `3.resultados.aux'.
 
  (./3.resultados.tex
-<Figuras/quadraticos_no_desc.png, id=28, 1027.84pt x 770.88pt>
+<Figuras/quadraticos_no_desc.png, id=32, 1027.84pt x 770.88pt>
 File: Figuras/quadraticos_no_desc.png Graphic file (type png)
 <use Figuras/quadraticos_no_desc.png>
 Package pdftex.def Info: Figuras/quadraticos_no_desc.png  used on input line 8.
 
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
-<Figuras/output_no_desc_loglineares.png, id=29, 1027.84pt x 770.88pt>
+<Figuras/output_no_desc_loglineares.png, id=33, 1027.84pt x 770.88pt>
 File: Figuras/output_no_desc_loglineares.png Graphic file (type png)
 <use Figuras/output_no_desc_loglineares.png>
 Package pdftex.def Info: Figuras/output_no_desc_loglineares.png  used on input 
 line 15.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [6
+ [7
 
 
 
  <./Figuras/quadraticos_no_desc.png>]
-<Figuras/quadraticos_no_asc.png, id=34, 1027.84pt x 770.88pt>
+<Figuras/quadraticos_no_asc.png, id=37, 1027.84pt x 770.88pt>
 File: Figuras/quadraticos_no_asc.png Graphic file (type png)
 <use Figuras/quadraticos_no_asc.png>
 Package pdftex.def Info: Figuras/quadraticos_no_asc.png  used on input line 25.
 
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [7 <./Figuras/output_no_desc_loglineares.png>]
-<Figuras/output_no_asc_loglineares.png, id=38, 1027.84pt x 770.88pt>
+ [8 <./Figuras/output_no_desc_loglineares.png>]
+<Figuras/output_no_asc_loglineares.png, id=41, 1027.84pt x 770.88pt>
 File: Figuras/output_no_asc_loglineares.png Graphic file (type png)
 <use Figuras/output_no_asc_loglineares.png>
 Package pdftex.def Info: Figuras/output_no_asc_loglineares.png  used on input l
 ine 32.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
-<Figuras/quadraticos_all_random.png, id=39, 1027.84pt x 770.88pt>
+<Figuras/quadraticos_all_random.png, id=42, 1027.84pt x 770.88pt>
 File: Figuras/quadraticos_all_random.png Graphic file (type png)
 <use Figuras/quadraticos_all_random.png>
 Package pdftex.def Info: Figuras/quadraticos_all_random.png  used on input line
  42.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [8 <./Figuras/quadraticos_no_asc.png> <./Figuras/output_no_asc_loglineares.png
+ [9 <./Figuras/quadraticos_no_asc.png> <./Figuras/output_no_asc_loglineares.png
 >]
-<Figuras/output_all_random_loglineares.png, id=43, 1027.84pt x 770.88pt>
+<Figuras/output_all_random_loglineares.png, id=46, 1027.84pt x 770.88pt>
 File: Figuras/output_all_random_loglineares.png Graphic file (type png)
 <use Figuras/output_all_random_loglineares.png>
 Package pdftex.def Info: Figuras/output_all_random_loglineares.png  used on inp
 ut line 49.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [9 <./Figuras/quadraticos_all_random.png>]
-<Figuras/quadraticos_sorted_75.png, id=47, 1027.84pt x 770.88pt>
+ [10 <./Figuras/quadraticos_all_random.png>]
+<Figuras/quadraticos_sorted_75.png, id=50, 1027.84pt x 770.88pt>
 File: Figuras/quadraticos_sorted_75.png Graphic file (type png)
 <use Figuras/quadraticos_sorted_75.png>
 Package pdftex.def Info: Figuras/quadraticos_sorted_75.png  used on input line 
 59.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
-
-[10 <./Figuras/output_all_random_loglineares.png>]
-<Figuras/sorted_75_loglineares.png, id=51, 1027.84pt x 770.88pt>
+[11 <./Figuras/output_all_random_loglineares.png>]
+<Figuras/sorted_75_loglineares.png, id=54, 1027.84pt x 770.88pt>
 File: Figuras/sorted_75_loglineares.png Graphic file (type png)
 <use Figuras/sorted_75_loglineares.png>
 Package pdftex.def Info: Figuras/sorted_75_loglineares.png  used on input line 
 66.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
-<Figuras/quadraticos_sorted_50.png, id=52, 1027.84pt x 770.88pt>
+<Figuras/quadraticos_sorted_50.png, id=55, 1027.84pt x 770.88pt>
 File: Figuras/quadraticos_sorted_50.png Graphic file (type png)
 <use Figuras/quadraticos_sorted_50.png>
 Package pdftex.def Info: Figuras/quadraticos_sorted_50.png  used on input line 
 76.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [11 <./Figuras/quadraticos_sorted_75.png> <./Figuras/sorted_75_loglineares.png
+ [12 <./Figuras/quadraticos_sorted_75.png> <./Figuras/sorted_75_loglineares.png
 >]
-<Figuras/sorted_50_loglineares.png, id=56, 1027.84pt x 770.88pt>
+<Figuras/sorted_50_loglineares.png, id=60, 1027.84pt x 770.88pt>
 File: Figuras/sorted_50_loglineares.png Graphic file (type png)
 <use Figuras/sorted_50_loglineares.png>
 Package pdftex.def Info: Figuras/sorted_50_loglineares.png  used on input line 
 83.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [12 <./Figuras/quadraticos_sorted_50.png>]
-<Figuras/quadraticos_sorted_25.png, id=61, 1027.84pt x 770.88pt>
+ [13 <./Figuras/quadraticos_sorted_50.png>]
+<Figuras/quadraticos_sorted_25.png, id=64, 1027.84pt x 770.88pt>
 File: Figuras/quadraticos_sorted_25.png Graphic file (type png)
 <use Figuras/quadraticos_sorted_25.png>
 Package pdftex.def Info: Figuras/quadraticos_sorted_25.png  used on input line 
 93.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
- [13 <./Figuras/sorted_50_loglineares.png>]
-<Figuras/sorted_25_loglineares.png, id=65, 1027.84pt x 770.88pt>
+ [14 <./Figuras/sorted_50_loglineares.png>]
+<Figuras/sorted_25_loglineares.png, id=68, 1027.84pt x 770.88pt>
 File: Figuras/sorted_25_loglineares.png Graphic file (type png)
 <use Figuras/sorted_25_loglineares.png>
 Package pdftex.def Info: Figuras/sorted_25_loglineares.png  used on input line 
 100.
 (pdftex.def)             Requested size: 409.71692pt x 307.2879pt.
-) [14 <./Figuras/quadraticos_sorted_25.png> <./Figuras/sorted_25_loglineares.pn
+) [15 <./Figuras/quadraticos_sorted_25.png> <./Figuras/sorted_25_loglineares.pn
 g>]
 \openout2 = `4.discussao.aux'.
 
 
-(./4.discussao.tex [15
+(./4.discussao.tex [16
 
 
 
-]) [16]
+] [17] [18]) [19]
 \openout2 = `5.conclusao.aux'.
 
- (./5.conclusao.tex) [17
+ (./5.conclusao.tex) [20
 
 
 
@@ -500,7 +499,7 @@ g>]
 
 LaTeX Warning: Empty `thebibliography' environment on input line 8.
 
-) [18
+) [21
 
 
 ] (./main.aux (./comand.aux) (./0.pretext.aux) (./1.introducao.aux)
@@ -509,12 +508,16 @@ LaTeX Warning: Empty `thebibliography' environment on input line 8.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
  ) 
 Here is how much of TeX's memory you used:
- 5402 strings out of 474222
- 87451 string characters out of 5748732
- 1933975 words of memory out of 5000000
- 27531 multiletter control sequences out of 15000+600000
+ 5403 strings out of 474222
+ 87459 string characters out of 5748732
+ 1935975 words of memory out of 5000000
+ 27532 multiletter control sequences out of 15000+600000
  565090 words of font info for 62 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  57i,10n,65p,790b,250s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -524,10 +527,10 @@ r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texmf/fonts/type1/pu
 blic/cm-super/sfrm1200.pfb>
-Output written on main.pdf (19 pages, 1044597 bytes).
+Output written on main.pdf (22 pages, 1050938 bytes).
 PDF statistics:
- 110 PDF objects out of 1000 (max. 8388607)
- 63 compressed objects within 1 object stream
+ 119 PDF objects out of 1000 (max. 8388607)
+ 69 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  66 words of extra memory for PDF output out of 10000 (max. 10000000)
 
