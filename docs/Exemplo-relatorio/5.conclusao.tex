@@ -1,10 +1,10 @@
 \section{Conclusão}
 
 \subsection{Principais Conclusões}
-blablabla
+Este estudo empírico confirmou de forma conclusiva grande divisão de desempenho entre os algoritmos de ordenação quadráticos (Insertion, Selection, Bubble) e os log-lineares (Radix, Shell, Merge, Quick). Os algoritmos de complexidade quadrática $(O(n^2))$, mostraram-se eficientes apenas para amostras pequenas, e ainda assim com desempenho inferior aos log-lineares, com seus tempos de execução crescendo a uma taxa insustentável para entradas maiores. Por outro lado, os algoritmos de complexidade log-linear (O(nlogn)) e linear por dígitos, no caso do Radix, (O(nk)) demonstraram melhor eficiência, sendo capazes de ordenar mais de um milhão de elementos em algumas centanas de milissegundos. O Radix Sort mostrou-se o algoritmo de melhor desempenho geral para a ordenação de inteiros, superando todos os outros em quase todos os cenários, sendo o cenário com dados ordenados de forma não decrescente o único cenário em que o Radix foi superados por outro algoritmo (Insertion). Entre os algoritmos baseados em comparação, o Quick, com a sua implementação otimizada de pivô utilizando a mediana de três elementos, apresentou uma ligeira vantagem de desempenho sobre o Merge na maioria dos casos.
 
 \subsection{Contribuições do Estudo}
-blablabla
-
+A principal contribuição deste trabalho é a validação empírica. O estudo fornece um guia prático e baseado em dados que auxiliam desenvolvedores e estudantes de computação na escolha do algoritmo de ordenação mais adequado para uma determinada problemática, demonstrando que a decisão ótima depende criticamente das características dos dados de entrada, como o tamanho da amostra e a porcentagem de ordenação inicial.
 \subsection{Trabalhos Futuros}
-blablabla
+
+A partir dos resultados obtidos, várias linhas de pesquisa futura podem ser exploradas. Um caminho interessante seria investigar o impacto de diferentes sequências de "gaps" no desempenho do Shell, que, apesar de eficiente, não competiu diretamente com o Merge e Quick nos cenários testados. Além disso, investigar a relação entre os algoritmos e o uso da memoria cache do processador.

@@ -106,7 +106,7 @@ int main(int argc, char *argv[]) {
         for(size_t alg = 0; alg < collection_algorithm.get_algorithm_collection_size();alg++){ //percorre cada algoritmo
           SortAlgorithmPtr algorithm_test = collection_algorithm.get_algorithm(alg); //ponteiro para função recebe o valor(tipo função) do algoritmo atual
           
-          std::chrono::duration<double> time(0.0); //variavel para guardar a média de tempo de execuçao
+          std::chrono::duration<double, std::milli> time(0.0); //variavel para guardar a média de tempo de execuçao
           
           for(int run = 0; run < run_options.n_runs; run++){ //roda cada algoritmo 5 vezes para pegar a media de tempo
             teste.restore_data(current_size);
