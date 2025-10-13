@@ -38,23 +38,5 @@ Com o objetivo de analisar o comportamento dos algoritmos em situações reais e
 As medições de tempo foram realizadas utilizando a função \verb|std::chrono::steady_clock::now()| que permite capturar o exato tempo atual. Foi obtido o tempo imediatamente anterior a execução do algoritmo de ordenação e foi obtido o tempo imediatamente após a execução o algoritmo, o tempo de execução do algoritmo é o tempo final menos o tempo inicial. Para cada algoritmo e para cada tamanho de amostra, foram executadas cinco repetições consecutivas, e o tempo final considerado correspondeu à média.
 
 Os resultados obtidos foram armazenados em arquivos .dat e posteriormente processados pelo software \texttt{gnuplot} para a geração dos gráficos apresentados na Seção~3.
-\begin{table}[H]
-\centering
-\caption{Algoritmos de ordenação implementados e suas complexidades teóricas}
-\label{tAlgoritmos}
-\begin{tabular}{|l|l|l|}
-\hline
-\textbf{Algoritmo} & \textbf{Complexidade} & \textbf{Categoria} \\
-\hline
-Insertion Sort & O(n²) & Quadrático \\
-Selection Sort & O(n²) & Quadrático \\
-Bubble Sort & O(n²) & Quadrático \\
-Shell Sort & O(n log n) - O(n²) & Intermediário \\
-Merge Sort & O(n log n) & Log-linear \\
-Quick Sort & O(n log n) & Log-linear \\
-Radix Sort & O(nk) & Linear por dígitos \\
-\hline
-\end{tabular}\\
-\autoria
-\end{table}
+
 

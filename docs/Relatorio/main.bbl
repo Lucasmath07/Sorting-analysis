@@ -1,0 +1,19 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Cormen e Leiserson 2012]{cormen2012}
+\abntrefinfo{Cormen e Leiserson}{CORMEN; LEISERSON}{2012}
+{CORMEN, C.~E.; LEISERSON, R. L. R. C.~S. \textbf{Algoritmos: Teoria e
+  prática.} Rio de Janeiro: Elsevier, 2012.}
+
+\bibitem[{WIKIPÉDIA} 2025]{wiki_quicksort}
+\abntrefinfo{{WIKIPÉDIA}}{{WIKIPÉDIA}}{2025}
+{{WIKIPÉDIA}. \textbf{Quicksort}. 2025. Disponível em:
+  \url{https://pt.wikipedia.org/wiki/Quicksort}.
+Acesso em: 13 de outubro de 2025.}
+
+\end{thebibliography}

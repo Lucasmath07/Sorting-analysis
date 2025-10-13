@@ -6,9 +6,9 @@ Preencha os dados abaixo para identificar a autoria do trabalho.
 - Email: *<lucas.mat.ferr.roch@gmail.com*
 - Turma: *<01.2025>*
 
-- Nome: *<insira seu nome aqui>*
-- Email: *<insira seu email aqui>*
-- Turma: *<insira sua turma aqui>*
+- Nome: *<Caio Dantas Martins>*
+- Email: *<caiowillame08@gmail.com>*
+- Turma: *<01.2025>*
 
 # Indique quais algoritmos foram implementados nos experimentos
 
@@ -35,13 +35,15 @@ Preencha os dados abaixo para identificar a autoria do trabalho.
 
 # Indique quais das perguntas abaixo foram respondidas no relatório
 
-- [ ] O que você descobriu de maneira geral.
-- [ ] Quais algoritmos são recomendados para quais cenários?
-- [ ] Como o algoritmo de decomposição de chave (radix) se compara com o melhor algoritmo baseado em _comparação_ de chaves?
+- [v] O que você descobriu de maneira geral.
+- [v] Quais algoritmos são recomendados para quais cenários?
+- [v] Como o algoritmo de decomposição de chave (radix) se compara com o melhor algoritmo baseado em _comparação_ de chaves?
 - [v] É verdade que o _quick sort_, na prática, é mesmo mais rápido do que o _merge sort_?
 - [v] Aconteceu algo inesperado nas medições? (por exemplo, picos ou vales nos gráficos) Se sim, por que?
 - [v] Com base nos resultados empíricos, faça uma estimativa para os 7 algoritmos estudados de quanto tempo seria necessário para rodar uma amostra de $10^12$ elementos.
-- [ ] A análise empírica é compatível com a análise de complexidade matemática? Ou seja, você consegui ajustar uma curva compatível com a complexidade aos dados?
+- [v] A análise empírica é compatível com a análise de complexidade matemática? Ou seja, você conseguiu ajustar uma curva compatível com a complexidade aos dados?
 
+# Como compilar sem usar o cmake:
+- Na pasta source execute: g++ main.cpp classes/SortingCollection.cpp utilities/utilities.cpp
 --------
 &copy; DIMAp/UFRN 2024.

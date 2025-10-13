@@ -66,8 +66,8 @@ dos dados de entrada.
 \subsection{Comportamentos Inesperados}
 
 Durante a fase inicial dos experimentos, o algoritmo Quick Sort apresentou um comportamento inesperado quando o pivô era escolhido de forma fixa, utilizando sempre o primeiro elemento do vetor.
-Nos testes com dados ordenados e inversamente ordenados, observou-se um crescimento muito grande no tempo de execução, indicando que o algoritmo estava no seu pior caso O(n²).
-Isso ocorria porque o primeiro elemento acabava sendo o menor ou maior valor, o que produzia partições muito desbalanceadas, com uma delas sempre sendo vazia.
+Nos testes com dados ordenados e inversamente ordenados, observou-se um crescimento muito grande no tempo de execução, indicando que o algoritmo estava no seu pior caso O(n²) \cite{cormen2012}.
+Isso ocorria porque o primeiro elemento acabava sendo o menor ou maior valor, o que produzia partições muito desbalanceadas \cite{wiki_quicksort}, com uma delas sempre sendo vazia.
 Após essa constatação foi decidido implementar a o pivô pela mediana de três elementos, que seleciona o pivô com base na mediana entre o primeiro, o último e o elemento central do vetor. Dessa forma, o Quick sempre apresenta o melhor caso O(n log n). Ficando sempre muito próximo do Merge em todos os cenários de teste.
 
 Também se observa que o Shell Sort se mostrou mais competitivo em dados 

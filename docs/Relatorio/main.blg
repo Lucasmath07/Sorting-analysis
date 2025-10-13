@@ -5,7 +5,7 @@ A level-1 auxiliary file: comand.aux
 A level-1 auxiliary file: 0.pretext.aux
 A level-1 auxiliary file: 1.introducao.aux
 A level-1 auxiliary file: 2.metodo.aux
-A level-1 auxiliary file: 3.resultado.aux
+A level-1 auxiliary file: 3.resultados.aux
 A level-1 auxiliary file: 4.discussao.aux
 A level-1 auxiliary file: 5.conclusao.aux
 The style file: abntex2-alf.bst
@@ -29,44 +29,44 @@ Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 | Em caso de dúvidas ou problemas com este estilo procure |
 | http://www.abntex.net.br/                               |
 +---------------------------------------------------------+
-You've used 4 entries,
+You've used 6 entries,
             6714 wiz_defined-function locations,
-            1208 strings with 9487 characters,
-and the built_in function-call counts, 1566 in all, are:
-= -- 227
-> -- 1
+            1220 strings with 9734 characters,
+and the built_in function-call counts, 3003 in all, are:
+= -- 343
+> -- 48
 < -- 1
-+ -- 49
-- -- 1
-* -- 63
-:= -- 236
-add.period$ -- 0
-call.type$ -- 4
-change.case$ -- 12
-chr.to.int$ -- 5
-cite$ -- 0
-duplicate$ -- 14
-empty$ -- 157
-format.name$ -- 0
-if$ -- 411
++ -- 66
+- -- 16
+* -- 154
+:= -- 432
+add.period$ -- 8
+call.type$ -- 6
+change.case$ -- 30
+chr.to.int$ -- 7
+cite$ -- 2
+duplicate$ -- 99
+empty$ -- 278
+format.name$ -- 70
+if$ -- 759
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 40
-newline$ -- 8
-num.names$ -- 0
-pop$ -- 36
+missing$ -- 78
+newline$ -- 17
+num.names$ -- 10
+pop$ -- 89
 preamble$ -- 1
-purify$ -- 12
+purify$ -- 19
 quote$ -- 0
-skip$ -- 208
+skip$ -- 281
 stack$ -- 1
-substring$ -- 64
-swap$ -- 1
+substring$ -- 102
+swap$ -- 31
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 2
+while$ -- 14
 width$ -- 0
-write$ -- 8
+write$ -- 37
